@@ -1,0 +1,86 @@
+---
+import { withBase } from "@/lib/utils";
+import { site } from "@/data/schema";
+
+interface Props {
+  completo?: boolean;
+}
+const { completo = true } = Astro.props;
+const foto = withBase("foto.jpg");
+const trajetoria = [
+  { quando: "2024 – hoje", onde: "PIC/POTI · IMPA", o: "Matemática olímpica para medalhistas da OBMEP. 3 turmas de cerca de 20 alunos." },
+  { quando: "2023 – hoje", onde: "Mentoria individual", o: "Vestibulares, vestibulares militares e concursos." },
+  { quando: "2025", onde: "Universo Narrado", o: "Autor do material de matemática; mentoria individual e aulas em grupo." },
+  { quando: "2024", onde: "Atomize · Básico Bem Feito · Farias Brito", o: "Professor de olimpíadas, coordenação de material e acompanhamento das turmas ITA/IME." },
+  { quando: "2023", onde: "Movame", o: "Professor de física para vestibular militar." },
+];
+const numeros = [
+  ["~150", "alunos acompanhados"],
+  ["6", "instituições de ensino"],
+  ["3", "turmas de medalhistas OBMEP no IMPA"],
+  ["2", "medalhas em olimpíadas de matemática"],
+];
+---
+
+<div class="grid items-center gap-5 sm:grid-cols-[140px_1fr]">
+  <img
+    src={foto}
+    alt="Foto de Pablo Carvalho, de blazer"
+    width="140"
+    height="140"
+    loading="lazy"
+    class="h-28 w-28 rounded-full object-cover shadow-[0_0_0_4px_var(--paper),0_0_0_5.5px_var(--gold)] sm:h-[140px] sm:w-[140px]"
+  />
+  <div>
+    <div class="font-display text-2xl text-ink">Pablo Carvalho</div>
+    <div class="mt-1 text-sm text-muted-ink">
+      Engenharia da Computação · ITA<br />Professor de matemática · PIC/POTI do IMPA
+    </div>
+  </div>
+</div>
+<p class="mt-5">
+  Passei no ITA e hoje dou aula de matemática olímpica para medalhistas da OBMEP no IMPA. Desde 2023,
+  trabalhei em seis instituições de ensino como professor, autor de material, coordenador e auxiliar
+  pedagógico, além de acompanhar alunos em mentoria individual.
+</p>
+<p class="my-5 border-l-2 border-gold pl-4 font-display text-[22px] leading-snug text-ink">
+  Escolhi contextos diferentes de propósito, para testar se o método funciona em qualquer lugar.
+</p>
+
+{
+  completo && (
+    <>
+      <div class="grid grid-cols-2 border-t border-l border-line bg-card sm:grid-cols-4">
+        {numeros.map(([n, l]) => (
+          <div class="border-r border-b border-line px-3 py-5 text-center">
+            <div class="num text-[34px] leading-none text-ink">{n}</div>
+            <div class="mt-2 text-[11px] leading-snug tracking-wider text-muted-ink uppercase">{l}</div>
+          </div>
+        ))}
+      </div>
+      <ul class="mt-6 border-t border-line">
+        {trajetoria.map((t) => (
+          <li class="grid gap-0.5 border-b border-line py-4 sm:grid-cols-[150px_1fr] sm:gap-4">
+            <span class="num text-sm text-gold-ink">{t.quando}</span>
+            <div class="text-[15px]">
+              <b class="text-ink">{t.onde}</b>
+              <br />
+              {t.o}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-3 text-sm text-muted-ink">
+        Bronze na OBMEP (2018) e na Olimpíada de Matemática Universitária (2024). Cofundador do ITAMAT.
+      </p>
+      <div class="mt-4 flex flex-wrap gap-2.5">
+        <a class="btn-linha" href={site.contato.linkedin} target="_blank" rel="noopener">
+          LinkedIn ↗
+        </a>
+        <a class="btn-linha" href={site.contato.curriculo} target="_blank" rel="noopener">
+          Currículo ↗
+        </a>
+      </div>
+    </>
+  )
+}

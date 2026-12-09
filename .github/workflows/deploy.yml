@@ -1,0 +1,84 @@
+# Publica o site no GitHub Pages (branch gh-pages), no mesmo padrão do kithara-tech.github.io.
+#  - push na main        -> https://<dono>.github.io/<repo>/
+#  - pull request aberto -> https://<dono>.github.io/<repo>/pr-preview/pr-<N>/
+#    (o link é comentado automaticamente no PR e o preview é apagado quando o PR fecha)
+# Os dois escrevem na gh-pages sem se apagar:
+#  - o deploy da main usa clean-exclude: pr-preview/ (não toca nos previews);
+#  - o preview só escreve dentro de pr-preview/pr-<N>/;
+#  - concorrência no nível do job (eventos pulados, como PRs do Dependabot, não entram na fila):
+#    a main tem um grupo próprio (o deploy mais novo da main vence) e cada PR tem o seu;
+#    se a main e um preview publicarem juntos, o push na gh-pages é refeito (attempt-limit).
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write # escrever na branch gh-pages
+  pull-requests: write # comentar o link do preview no PR
+
+env:
+  SITE_URL: https://${{ github.repository_owner }}.github.io
+
+jobs:
+  deploy:
+    # PRs de forks e do Dependabot não têm token de escrita: sem preview para eles.
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       github.event.pull_request.user.login != 'dependabot[bot]')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: gh-pages-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        if: github.event.action != 'closed'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar dependências
+        if: github.event.action != 'closed'
+        run: npm ci
+
+      - name: Build (produção)
+        if: github.event_name != 'pull_request'
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - name: Build (preview do PR)
+        if: github.event_name == 'pull_request' && github.event.action != 'closed'
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.number }}/
+
+      # .nojekyll só na raiz da gh-pages (o Astro gera a pasta _astro/, que o Jekyll ignoraria).
+      - name: Desligar Jekyll (produção)
+        if: github.event_name != 'pull_request'
+        run: touch dist/.nojekyll
+
+      - name: Deploy produção (main)
+        if: github.event_name != 'pull_request'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist
+          clean-exclude: pr-preview/
+          attempt-limit: 10
+
+      - name: Deploy/remoção do preview do PR
+        if: github.event_name == 'pull_request'
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: auto

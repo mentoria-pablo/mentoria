@@ -1,0 +1,22 @@
+{
+  "contato": {
+    "nome": "Pablo Carvalho",
+    "whatsapp": "5512991745185",
+    "whatsappTexto": "(12) 99174-5185",
+    "email": "pablocnsantos2@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/pablo-carvalho-pcns8896",
+    "curriculo": "https://drive.google.com/file/d/1Cc5WSIfnNIhaCjFzfcacZBvucpsVK_ak/view"
+  },
+  "precos": {
+    "_comentario": "ÚNICO lugar para trocar preço. Valores em R$ por mês. Preço de tabela = quem chega direto.",
+    "A": { "tres": 1300, "prova": 1100 },
+    "B": { "tres": 1730, "prova": 1470 },
+    "duvidas": 700,
+    "avulso": 200,
+    "aulas": 1000,
+    "descontoIndicacao": 300,
+    "comissao": { "inicial": 0.1, "depois": 0.05, "mesesIniciais": 3 },
+    "validadeIndicacaoDias": 60,
+    "prazoPixDias": 5
+  }
+}

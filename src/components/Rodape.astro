@@ -1,0 +1,14 @@
+---
+import { site } from "@/data/schema";
+const { contato } = site;
+---
+
+<footer class="mt-12 bg-navy pb-24 text-sm text-on-navy-muted lg:pb-0">
+  <div class="wrap grid gap-1.5 py-7">
+    <div class="font-display text-[22px] text-[#f4efe4]">{contato.nome}</div>
+    <div>
+      <a class="text-gold-soft" href={`https://wa.me/${contato.whatsapp}`}>WhatsApp {contato.whatsappTexto}</a>
+      · <a class="text-gold-soft" href={`mailto:${contato.email}`}>{contato.email}</a>
+    </div>
+  </div>
+</footer>

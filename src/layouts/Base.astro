@@ -1,0 +1,118 @@
+---
+import "@/styles/theme.css";
+import { withBase } from "@/lib/utils";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  /** Links do menu (só aparece em tela grande). */
+  menu?: { href: string; texto: string }[];
+}
+const { titulo, descricao, menu = [] } = Astro.props;
+const favicon = withBase("favicon.svg");
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <!-- Páginas para mandar por link, não para aparecer em busca. -->
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#0d1a30" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <script is:inline>
+      // Tema claro por padrão; o escuro só se a pessoa escolheu antes.
+      try {
+        if (localStorage.getItem("tema") === "escuro") document.documentElement.classList.add("dark");
+      } catch (e) {
+        /* sem storage: fica no claro */
+      }
+    </script>
+  </head>
+  <body>
+    <a
+      href="#conteudo"
+      class="sr-only z-50 bg-gold px-4 py-3 font-semibold text-navy focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Pular para o conteúdo
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-gold/60 bg-navy text-on-navy">
+      <div class="wrap flex h-14 items-center gap-4">
+        <a href={withBase("/")} class="font-display text-lg text-[#f4efe4] no-underline">Pablo Carvalho</a>
+        <nav aria-label="Seções" class="ml-6 hidden flex-1 gap-1 lg:flex">
+          {
+            menu.map((m) => (
+              <a
+                href={m.href}
+                class="px-3 py-2 text-sm text-on-navy-muted no-underline hover:text-[#f4efe4]"
+              >
+                {m.texto}
+              </a>
+            ))
+          }
+        </nav>
+        <button
+          id="tema"
+          type="button"
+          class="ml-auto inline-flex min-h-11 items-center gap-2 border border-gold/60 px-3 text-sm text-on-navy hover:bg-white/5"
+          aria-label="Alternar tema claro ou escuro"
+        >
+          <span id="tema-ico" aria-hidden="true">☾</span>
+          <span id="tema-txt">Escuro</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="conteudo">
+      <slot />
+    </div>
+
+    <slot name="fixo" />
+
+    <script>
+      import { animate, inView } from "motion";
+
+      const html = document.documentElement;
+      const ico = document.getElementById("tema-ico");
+      const txt = document.getElementById("tema-txt");
+      function pinta() {
+        const escuro = html.classList.contains("dark");
+        if (ico) ico.textContent = escuro ? "☀" : "☾";
+        if (txt) txt.textContent = escuro ? "Claro" : "Escuro";
+      }
+      document.getElementById("tema")?.addEventListener("click", () => {
+        const escuro = html.classList.toggle("dark");
+        try {
+          localStorage.setItem("tema", escuro ? "escuro" : "claro");
+        } catch {
+          /* ignora */
+        }
+        pinta();
+      });
+      pinta();
+
+      // Entradas suaves com Motion, sem esconder nada que já está na tela.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) return;
+          el.style.opacity = "0";
+          inView(
+            el,
+            () => {
+              animate(el, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, ease: "easeOut" });
+            },
+            { amount: 0.15 },
+          );
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,541 @@
+---
+import Base from "@/layouts/Base.astro";
+import Quem from "@/components/Quem.astro";
+import Cases from "@/components/Cases.astro";
+import Rodape from "@/components/Rodape.astro";
+import { site, PLANOS, cheio, comIndicacao } from "@/data/schema";
+import { brl, wa } from "@/lib/utils";
+
+const { precos, contato } = site;
+const desc = precos.descontoIndicacao;
+const waConversa = wa("Oi Pablo, vi a proposta de mentoria e quero conversar.", contato.whatsapp);
+const waIndicacao = wa("Oi Pablo, vim por indicação de ", contato.whatsapp);
+
+const opcoes = [
+  {
+    letra: "A",
+    nome: "Mentoria",
+    inclui: "Diagnóstico completo + encontros semanais.",
+    p: precos.A,
+    destaque: false,
+  },
+  {
+    letra: "B",
+    nome: "Mentoria + WhatsApp",
+    inclui: "Tudo da A + dúvidas respondidas em até 24h, todos os dias.",
+    p: precos.B,
+    destaque: true,
+  },
+];
+
+const menu = [
+  { href: "#quem", texto: "Quem" },
+  { href: "#como-funciona", texto: "Como funciona" },
+  { href: "#ferramentas", texto: "O que você recebe" },
+  { href: "#resultados", texto: "Resultados" },
+  { href: "#condicoes", texto: "Condições" },
+];
+
+const ciclos = [
+  { g: "Base · semanas 1–13", m: [16, 16, 8], f: "Química mais leve no início para recuperar a base de física." },
+  { g: "Treino · semanas 14–26", m: [14, 18, 10], f: "Listas toda semana e um simulado por quinzena." },
+  { g: "Reta final · semanas 27–34", m: [8, 8, 6], f: "Menos aula nova, simulado toda semana e revisão dos erros." },
+];
+const materias = ["Matemática", "Física", "Química"];
+const cores = ["#16284a", "#b8975a", "#7c8b6f"];
+const serie = [
+  { nome: "Mat", cor: "#16284a", v: [50, 58, 54, 67, 75] },
+  { nome: "Fís", cor: "#b8975a", v: [42, 38, 58, 55, 67] },
+  { nome: "Quí", cor: "#7c8b6f", v: [50, 61, 47, 58, 67] },
+];
+const X = (i: number) => 34 + i * 62;
+const Y = (v: number) => 128 - (v - 30) * 2.2;
+---
+
+<Base
+  titulo="Proposta de mentoria · Pablo Carvalho"
+  descricao="Mentoria de estudos individual até o dia da sua prova: ITA, USP, Insper, medicina ou outro vestibular difícil."
+  menu={menu}
+>
+  <header class="relative overflow-hidden bg-navy text-on-navy">
+    <div
+      class="pointer-events-none absolute -top-32 -right-36 h-[340px] w-[340px] rounded-full border border-gold/45"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="wrap relative py-11 lg:py-16">
+      <div class="eyebrow">Proposta de mentoria · Vestibular</div>
+      <h1 class="mt-3.5 text-[length:clamp(44px,11vw,76px)] leading-none text-[#f4efe4]">Mentoria<br />de estudos</h1>
+      <div class="rule"></div>
+      <p class="max-w-[40ch] text-[17px] text-[#e4dccb]">
+        Acompanhamento individual até o dia da sua prova, seja ITA, USP, Insper, medicina ou outro vestibular
+        difícil.
+      </p>
+      <p class="mt-4 text-sm text-on-navy-muted">
+        com <b class="font-medium text-[#f4efe4]">Pablo Carvalho</b> · Engenharia da Computação no ITA · Professor
+        no IMPA
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <!-- Investimento: no celular vem primeiro; no computador vira a coluna fixa da direita. -->
+    <aside id="investimento" class="pt-10 lg:order-2 lg:pt-12">
+      <div class="lg:sticky lg:top-20">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">01</span>
+          <h2 class="text-[length:clamp(28px,7vw,34px)] leading-tight text-ink">Investimento</h2>
+        </div>
+        <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
+          {
+            opcoes.map((o) => (
+              <div class:list={["relative border bg-card", o.destaque ? "border-gold" : "border-line"]}>
+                {o.destaque && (
+                  <span class="absolute -top-2.5 right-3.5 bg-gold px-2 py-1 text-[10px] font-semibold tracking-[0.18em] text-navy uppercase">
+                    Mais completa
+                  </span>
+                )}
+                <div class="border-b border-line px-4 pt-5 pb-3.5">
+                  <div class="eyebrow">Opção {o.letra}</div>
+                  <h3 class="mt-1.5 mb-1.5 text-[26px] leading-tight text-ink">{o.nome}</h3>
+                  <p class="text-[14.5px]">{o.inclui}</p>
+                </div>
+                <div class="grid grid-cols-2">
+                  <div class="px-4 pt-4 pb-4">
+                    <div class="min-h-7 text-[10.5px] leading-tight font-medium tracking-[0.14em] text-muted-ink uppercase">
+                      Pacote de 3 meses
+                    </div>
+                    <div class="num mt-2 text-[28px] leading-none whitespace-nowrap text-ink">
+                      {brl(o.p.tres)}
+                      <small class="font-sans text-xs text-muted-ink">/mês</small>
+                    </div>
+                  </div>
+                  <div class="border-l border-line px-4 pt-4 pb-4">
+                    <div class="min-h-7 text-[10.5px] leading-tight font-medium tracking-[0.14em] text-muted-ink uppercase">
+                      Até a prova
+                    </div>
+                    <div class="num mt-2 text-[28px] leading-none whitespace-nowrap text-ink">
+                      {brl(o.p.prova)}
+                      <small class="font-sans text-xs text-muted-ink">/mês</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-4 bg-navy p-5 text-on-navy">
+          <div class="eyebrow">Veio por indicação?</div>
+          <div class="num mt-2 text-[30px] leading-none text-gold">
+            {brl(desc)} <span class="font-sans text-sm text-on-navy">a menos por mês</span>
+          </div>
+          <p class="mt-2 text-[15px]">
+            Quem chega indicado por alguém paga {brl(desc)} a menos por mês, em qualquer opção. O desconto vai
+            escrito no contrato.
+          </p>
+          <ul class="mt-3 grid grid-cols-2 gap-px bg-gold/30 text-sm">
+            {
+              PLANOS.map((p) => (
+                <li class="bg-navy-2 px-3 py-2.5">
+                  <div class="text-xs text-on-navy-muted">{p.nome.replace("pacote de ", "")}</div>
+                  <s class="text-xs text-on-navy-muted">{brl(cheio(p.id))}</s>{" "}
+                  <b class="num text-lg font-normal text-gold">{brl(comIndicacao(p.id))}</b>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-3 text-sm">Para usar, é só me dizer no WhatsApp: “vim por indicação de [nome]”.</p>
+          <a class="btn-linha mt-3 w-full text-on-navy" href={waIndicacao}>Vim por indicação</a>
+        </div>
+        <p class="mt-3 text-sm text-muted-ink">
+          O diagnóstico inicial já está incluso nas duas opções. O pacote até a prova sai mais barato porque o
+          compromisso é maior. Abro poucos alunos por vez para acompanhar cada um de perto.
+        </p>
+        <a class="btn-claro mt-4 hidden w-full lg:flex" href={waConversa}>Falar no WhatsApp ↗</a>
+      </div>
+    </aside>
+
+    <main class="min-w-0 lg:order-1">
+      <section id="quem" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">02</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Quem vai te acompanhar</h2>
+        </div>
+        <Quem />
+      </section>
+
+      <section id="como-funciona" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">03</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Como funciona</h2>
+        </div>
+        <p class="mb-3">
+          <b class="text-ink">Diagnóstico completo.</b> No começo, a gente faz um raio-x de onde você está: estudos,
+          provas e simulados, rotina e o lado emocional da preparação. Com isso, eu te entrego por escrito um plano
+          macro até a prova.
+        </p>
+        <p class="mb-3">
+          <b class="text-ink">Encontros semanais de 50 minutos.</b> Não é aula. Cada encontro tem duas partes:
+        </p>
+        <div class="my-4 grid gap-3 sm:grid-cols-2 sm:gap-6">
+          <div class="border-t border-gold pt-3">
+            <h3 class="font-sans text-base font-semibold text-ink">O que você traz</h3>
+            <p class="text-[15px]">
+              A gente começa pela sua semana: o que funcionou, onde travou e o que está acontecendo. A partir disso,
+              eu já te dou dicas pontuais.
+            </p>
+          </div>
+          <div class="border-t border-gold pt-3">
+            <h3 class="font-sans text-base font-semibold text-ink">O que eu trago</h3>
+            <p class="text-[15px]">
+              Toda semana eu chego com algo preparado a partir do último encontro: uma ferramenta nova, uma estratégia
+              para testar ou um jeito diferente de olhar para o que você já faz.
+            </p>
+          </div>
+        </div>
+        <p>
+          Ao longo da mentoria, eu vou montando com você um material próprio, com o que você precisa compreender e
+          estudar. O acompanhamento se adapta ao que você precisa, semana a semana.
+        </p>
+        <p class="my-5 border-l-2 border-gold pl-4 font-display text-[22px] leading-snug text-ink">
+          O objetivo é você chegar na prova estudando sozinho com segurança, sabendo exatamente o que fazer em cada
+          etapa.
+        </p>
+        <h3 class="mt-6 font-sans text-base font-semibold text-ink">Opção B · com WhatsApp</h3>
+        <p>
+          Tudo da opção A, mais suporte entre os encontros: <b class="text-ink"
+            >dúvidas respondidas em até 24h, todos os dias, inclusive fim de semana.</b
+          > Travou numa questão, ficou inseguro com o plano ou teve um simulado ruim? Não precisa esperar o próximo
+          encontro. Quando um assunto pedir explicação mais longa, a gente leva para o encontro da semana.
+        </p>
+      </section>
+
+      <section id="ferramentas" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">04</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">O que você recebe</h2>
+        </div>
+        <p>
+          Tudo da mentoria fica registrado em quatro ferramentas. Mexa nos exemplos: o aluno e os números são
+          fictícios.
+        </p>
+        <p class="mt-1 text-sm text-muted-ink sm:hidden">Arraste para o lado →</p>
+
+        <!-- Celular: carrossel com arraste. Tela grande: grade 2×2. -->
+        <div
+          class="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0"
+        >
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">1 · Plano até a prova</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">O plano macro, por escrito</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">
+              Sai do diagnóstico: ciclos até a prova, com meta por quinzena em cada matéria.
+            </p>
+            <div class="mt-auto border border-line bg-paper text-[13px]" id="plano">
+              <div class="seg flex border-b border-line">
+                {
+                  ciclos.map((_, i) => (
+                    <button type="button" data-c={i} aria-pressed={i === 0 ? "true" : "false"}>
+                      Ciclo {i + 1}
+                    </button>
+                  ))
+                }
+              </div>
+              {
+                ciclos.map((c, i) => (
+                  <div data-ciclo={i} hidden={i !== 0}>
+                    <div class="px-3 pt-2.5 text-xs font-semibold tracking-[0.12em] text-gold-ink uppercase">
+                      {c.g}
+                    </div>
+                    {materias.map((m, j) => (
+                      <div class="grid grid-cols-[78px_1fr_58px] items-center gap-2 px-3 py-1.5">
+                        <span>{m}</span>
+                        <div class="h-1.5 bg-line">
+                          <div
+                            class="h-full"
+                            style={`width:${((c.m[j] ?? 0) / 20) * 100}%;background:${cores[j]}`}
+                          />
+                        </div>
+                        <b class="num text-right font-normal text-ink">{c.m[j]} aulas</b>
+                      </div>
+                    ))}
+                    <div class="mt-1.5 border-t border-line px-3 py-2 text-[12.5px] text-muted-ink">{c.f}</div>
+                  </div>
+                ))
+              }
+            </div>
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">2 · Planilha do dia a dia</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Onde você marca o que fez</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">Toque nas caixinhas.</p>
+            <div class="mt-auto border border-line bg-paper text-[13px]" id="planilha">
+              <div
+                class="grid grid-cols-[1fr_54px_44px] gap-2 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-muted-ink uppercase"
+              >
+                <span>Aula</span><span>Prior.</span><span>Feito</span>
+              </div>
+              {
+                [
+                  ["Física · Dinâmica 3", "Alta", true],
+                  ["Mat · Trigonometria 5", "Alta", true],
+                  ["Física · Energia 1", "Média", false],
+                  ["Química · Soluções 2", "Baixa", false],
+                ].map(([a, p, f]) => (
+                  <div class="grid grid-cols-[1fr_54px_44px] items-center gap-2 border-t border-line px-3 py-1.5">
+                    <span>{a}</span>
+                    <span>{p}</span>
+                    <button
+                      type="button"
+                      class="ck grid h-9 w-9 place-items-center justify-self-center"
+                      aria-pressed={f ? "true" : "false"}
+                      aria-label={`Marcar ${a} como feita`}
+                    >
+                      <span class="grid h-5 w-5 place-items-center border border-[#b9bec6] bg-white text-xs text-transparent" />
+                    </button>
+                  </div>
+                ))
+              }
+              <div class="border-t border-line px-3 py-2 text-[12.5px] text-muted-ink" id="planilha-soma"></div>
+            </div>
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">3 · Painel semanal</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Seus números, toda segunda</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">% de acerto nos simulados, por matéria.</p>
+            <div class="mt-auto border border-line bg-paper">
+              <div class="flex gap-2 px-3 pt-2.5 text-xs">
+                {
+                  serie.map((s) => (
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="inline-block h-2 w-2 rounded-full" style={`background:${s.cor}`} />
+                      {s.nome}
+                    </span>
+                  ))
+                }
+              </div>
+              <svg viewBox="0 0 300 150" class="block h-auto w-full px-1.5 pt-1" role="img" aria-label="Evolução do acerto por matéria">
+                {
+                  [40, 60, 80].map((v) => (
+                    <g>
+                      <line x1="30" x2="296" y1={Y(v)} y2={Y(v)} stroke="var(--line)" />
+                      <text x="2" y={Y(v) + 3} font-size="10" fill="#8a8c92">
+                        {v}%
+                      </text>
+                    </g>
+                  ))
+                }
+                {
+                  [0, 1, 2, 3, 4].map((i) => (
+                    <text x={X(i) - 6} y="146" font-size="10" fill="#8a8c92">
+                      S{i + 1}
+                    </text>
+                  ))
+                }
+                {
+                  serie.map((s) => (
+                    <g>
+                      <polyline
+                        points={s.v.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}
+                        fill="none"
+                        stroke={s.cor}
+                        stroke-width="2"
+                      />
+                      {s.v.map((v, i) => (
+                        <circle cx={X(i)} cy={Y(v)} r="3" fill="#fff" stroke={s.cor} stroke-width="1.5" />
+                      ))}
+                    </g>
+                  ))
+                }
+              </svg>
+              <div class="border-t border-line px-3 py-2 text-[12.5px]">
+                Física saiu de 42% para 67% em 5 simulados.
+              </div>
+            </div>
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">4 · Material próprio</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Teoria com teste rápido</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">Cada etapa termina num teste para você saber se pode avançar.</p>
+            <div class="mt-auto border border-line bg-paper" id="quiz">
+              <p class="px-3 pt-3 text-[15px] text-ink">
+                Se T<sub>0</sub> = 0 e T<sub>n+1</sub> = 2T<sub>n</sub> + 1, quanto vale T<sub>5</sub>?
+              </p>
+              <div class="grid grid-cols-2 gap-2 p-3">
+                {
+                  [
+                    ["15", 0],
+                    ["31", 1],
+                    ["32", 0],
+                    ["63", 0],
+                  ].map(([t, ok]) => (
+                    <button type="button" data-ok={ok} class="num min-h-11 border border-line bg-card text-lg text-ink">
+                      {t}
+                    </button>
+                  ))
+                }
+              </div>
+              <p class="px-3 pb-3 text-[12.5px] text-muted-ink" id="quiz-fb" aria-live="polite">Escolha uma opção.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="resultados" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">05</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Quem eu já acompanhei</h2>
+        </div>
+        <p class="mb-4 text-lg">
+          Provas diferentes, pontos de partida diferentes. O que se repete é o método: entender onde a pessoa está e
+          montar o plano em volta dela.
+        </p>
+        <Cases />
+      </section>
+
+      <section id="independente" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">06</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Quando você ficar independente</h2>
+        </div>
+        <p>
+          A mentoria dá certo quando você precisa cada vez menos dela. Se, a partir do 4º mês, o encontro semanal já
+          não fizer falta, você escolhe:
+        </p>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-6">
+          <div class="border-t border-gold pt-3">
+            <h3 class="font-sans text-base font-semibold text-ink">Plano Dúvidas · {brl(precos.duvidas)}/mês</h3>
+            <p class="text-[15px]">
+              WhatsApp com resposta em até 24h e um encontro mensal para revisar o plano e os simulados. Precisou de
+              uma explicação mais longa? Encontro avulso por {brl(precos.avulso)}.
+            </p>
+          </div>
+          <div class="border-t border-gold pt-3">
+            <h3 class="font-sans text-base font-semibold text-ink">Encerrar a mentoria</h3>
+            <p class="text-[15px]">
+              Sem multa, com aviso de 30 dias. Você não fica preso a um formato de que não precisa mais.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="condicoes" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">07</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Condições</h2>
+        </div>
+        <ul class="border-t border-line text-[15px]">
+          <li class="border-b border-line py-3.5">
+            <b class="block text-ink">Pagamento</b>Mensal, sempre antes do mês começar.
+          </li>
+          <li class="border-b border-line py-3.5">
+            <b class="block text-ink">Compromisso inicial de 3 meses</b>É nesse período que fazemos o diagnóstico e
+            montamos a base do plano. Quem escolhe o pacote até a prova e sai antes do 3º mês tem os meses usados
+            recalculados pelo valor do pacote de 3 meses da mesma opção (com o desconto de indicação, se tiver).
+          </li>
+          <li class="border-b border-line py-3.5">
+            <b class="block text-ink">A partir do 4º mês</b>Você pode encerrar ou mudar para o Plano Dúvidas quando
+            quiser, com aviso de 30 dias.
+          </li>
+          <li class="border-b border-line py-3.5">
+            <b class="block text-ink">Desconto de indicação</b>Quem veio por indicação tem o desconto de {brl(desc)} por
+            mês escrito no contrato.
+          </li>
+          <li class="border-b border-line py-3.5">
+            <b class="block text-ink">Remarcação</b>Com pelo menos 24h de antecedência. Falta sem aviso conta como
+            encontro realizado.
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <section class="relative mt-12 overflow-hidden bg-navy text-on-navy">
+    <div class="wrap relative py-10">
+      <div class="eyebrow">Próximo passo</div>
+      <h2 class="mt-2.5 text-[length:clamp(28px,7vw,36px)] text-[#f4efe4]">E aí, bora?</h2>
+      <div class="rule"></div>
+      <p class="max-w-[44ch] text-[#e4dccb]">
+        Me fala qual opção faz mais sentido, A ou B, e qual pacote. Se quiser ajustar algum ponto, a gente conversa.
+        Topando, já marcamos o diagnóstico.
+      </p>
+      <a class="btn-linha mt-4 text-on-navy" href={waConversa}>Falar no WhatsApp ↗</a>
+    </div>
+  </section>
+
+  <Rodape />
+
+  <!-- Barra fixa só no celular -->
+  <div
+    slot="fixo"
+    class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-gold/60 bg-navy p-3 lg:hidden"
+  >
+    <a class="btn-linha flex-1 text-on-navy" href="#investimento">Ver preços</a>
+    <a class="btn-linha flex-1 bg-gold text-navy hover:bg-gold-soft" href={waConversa}>WhatsApp</a>
+  </div>
+</Base>
+
+<script>
+  // Plano: troca de ciclo
+  const plano = document.getElementById("plano");
+  plano?.querySelectorAll<HTMLButtonElement>("button[data-c]").forEach((b) => {
+    b.addEventListener("click", () => {
+      plano.querySelectorAll<HTMLButtonElement>("button[data-c]").forEach((x) =>
+        x.setAttribute("aria-pressed", String(x === b)),
+      );
+      plano.querySelectorAll<HTMLElement>("[data-ciclo]").forEach((d) => {
+        d.hidden = d.dataset.ciclo !== b.dataset.c;
+      });
+    });
+  });
+
+  // Planilha: caixinhas
+  const soma = document.getElementById("planilha-soma");
+  const caixas = [...document.querySelectorAll<HTMLButtonElement>("#planilha .ck")];
+  function pinta() {
+    caixas.forEach((c) => {
+      const on = c.getAttribute("aria-pressed") === "true";
+      const s = c.firstElementChild as HTMLElement | null;
+      if (s) {
+        s.style.background = on ? "#3f6b4e" : "#fff";
+        s.style.borderColor = on ? "#3f6b4e" : "#b9bec6";
+        s.style.color = on ? "#fff" : "transparent";
+        s.textContent = "✓";
+      }
+    });
+    const n = caixas.filter((c) => c.getAttribute("aria-pressed") === "true").length;
+    if (soma) soma.textContent = `${n} de ${caixas.length} aulas da semana feitas`;
+  }
+  caixas.forEach((c) =>
+    c.addEventListener("click", () => {
+      c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"));
+      pinta();
+    }),
+  );
+  pinta();
+
+  // Teste rápido
+  const fb = document.getElementById("quiz-fb");
+  const ops = [...document.querySelectorAll<HTMLButtonElement>("#quiz button")];
+  ops.forEach((b) =>
+    b.addEventListener("click", () => {
+      ops.forEach((x) => {
+        x.style.background = "";
+        x.style.color = "";
+        x.style.borderColor = "";
+      });
+      const ok = b.dataset.ok === "1";
+      b.style.background = ok ? "#3f6b4e" : "#f3e2de";
+      b.style.color = ok ? "#fff" : "#9b3b33";
+      b.style.borderColor = ok ? "#3f6b4e" : "#9b3b33";
+      if (fb)
+        fb.textContent = ok
+          ? "Isso. Somando 1 dos dois lados, T + 1 dobra a cada passo: T₅ + 1 = 2⁵, então T₅ = 31."
+          : "Ainda não. Dica: olhe para T + 1 em vez de T.";
+    }),
+  );
+</script>

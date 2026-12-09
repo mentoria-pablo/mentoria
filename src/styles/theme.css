@@ -1,0 +1,154 @@
+/*
+ * Design tokens da mentoria (identidade da proposta: azul-marinho + dourado, títulos serifados).
+ * Mesmo molde do RondonITA: para outro site, troque este arquivo e o site.json.
+ * Tema claro é o padrão; o escuro só entra quando a pessoa clica no botão (classe .dark no <html>).
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter/wght.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --navy: #0d1a30;
+  --navy-2: #16284a;
+  --gold: #b8975a;
+  --gold-soft: #d9c49b;
+  --gold-ink: #8a6d36; /* dourado com contraste AA sobre fundo claro */
+  --paper: #f7f4ee;
+  --card: #fbf9f5;
+  --ink: #262b36;
+  --muted-ink: #5d6068;
+  --line: #e3dccd;
+  --on-navy: #ede7da;
+  --on-navy-muted: #c9c0ad;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --border: var(--line);
+  --ring: var(--gold);
+  --radius: 0.25rem;
+}
+
+.dark {
+  --paper: #0b1322;
+  --card: #111c30;
+  --ink: #e8e3d8;
+  --muted-ink: #a9a59c;
+  --line: #26344d;
+  --gold-ink: #d9c49b;
+  --navy: #070d19;
+  --navy-2: #0e1a2f;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--muted-ink);
+  --color-line: var(--line);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-num: Georgia, "Iowan Old Style", serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background font-sans text-[16px] leading-relaxed font-light text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+  b,
+  strong {
+    @apply font-semibold;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold tracking-[0.24em] text-gold uppercase;
+  }
+  .rule {
+    @apply my-5 h-px w-11 bg-gold;
+  }
+  .num {
+    font-family: var(--font-num);
+  }
+  .cartao {
+    @apply border border-line bg-card p-5;
+  }
+  .btn-claro,
+  .btn-linha {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 border border-gold px-5 text-[13px] font-medium tracking-[0.12em] uppercase no-underline transition-colors;
+  }
+  .btn-claro {
+    @apply bg-navy text-on-navy hover:bg-navy-2;
+  }
+  .btn-linha {
+    @apply text-ink hover:bg-gold/10;
+  }
+  .sec-n {
+    font-family: var(--font-num);
+    @apply text-3xl leading-none text-gold;
+  }
+  .seg button {
+    @apply min-h-11 flex-1 border-b-2 border-transparent px-2 text-xs font-medium text-muted-ink;
+  }
+  .seg button[aria-pressed="true"] {
+    @apply border-gold font-semibold text-ink;
+  }
+  .chip-opt {
+    @apply min-h-11 border border-line bg-card px-3 text-sm text-muted-ink;
+  }
+  .chip-opt[aria-pressed="true"] {
+    @apply border-gold bg-gold/15 font-medium text-ink;
+  }
+}

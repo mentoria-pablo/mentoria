@@ -1,0 +1,49 @@
+---
+// Cases sem nomes. Antes de divulgar, confirmar a autorização de cada ex-aluno.
+interface Props {
+  curto?: boolean;
+}
+const { curto = false } = Astro.props;
+const cases = [
+  {
+    tag: "ITA",
+    titulo: "Da trave à aprovação",
+    longo:
+      "Aluno de cursinho que, no ano anterior, tinha ido muito bem na 1ª fase e travado na 2ª. A mentoria focou na 2ª fase e em como ele ia lidar com o lado mental até o dia da prova. Passou.",
+    curto: "Tinha ido bem na 1ª fase e travado na 2ª no ano anterior. Focamos na 2ª fase e no lado mental. Passou.",
+  },
+  {
+    tag: "USP · Engenharia Mecânica",
+    titulo: "A 1ª fase do ITA pela primeira vez",
+    longo:
+      "Aluna de turma ITA que nunca tinha passado na 1ª fase. Em um ano de mentoria, passou pela primeira vez. Ainda faltava preparo para a 2ª, e ela entrou na USP, o plano B que traçamos juntos.",
+    curto: "Nunca tinha passado na 1ª fase. Em um ano, passou e entrou na USP, o plano B que traçamos juntos.",
+  },
+  {
+    tag: "Instituto Federal",
+    titulo: "De não gostar de estudar à aprovação em 2 meses",
+    longo:
+      "Aluno do ensino fundamental que não gostava de estudar. No meio do processo, começou a evoluir e a gostar de estudar, e foi aprovado. Hoje estuda para medicina e ainda faz mentorias comigo.",
+    curto: "Aluno do fundamental que não gostava de estudar. Começou a gostar, passou e hoje estuda para medicina.",
+  },
+  {
+    tag: "Concurso público",
+    titulo: "Aprovada em 8 semanas, aos 35 anos",
+    longo:
+      "Fazia tempo que ela não estudava, trabalhava e tinha dificuldade de concentração. Montamos um plano adaptado ao tempo que o trabalho deixava, e ela passou no concurso da Guarda Municipal de Montes Claros.",
+    curto: "Trabalhava e fazia tempo que não estudava. Plano adaptado ao tempo livre; passou na Guarda Municipal.",
+  },
+];
+---
+
+<div class="grid gap-3 sm:grid-cols-2">
+  {
+    cases.map((c) => (
+      <article class="cartao" data-reveal>
+        <div class="eyebrow">{c.tag}</div>
+        <h3 class="mt-1.5 mb-2 text-[22px] leading-tight text-ink">{c.titulo}</h3>
+        <p class="text-[15px]">{curto ? c.curto : c.longo}</p>
+      </article>
+    ))
+  }
+</div>

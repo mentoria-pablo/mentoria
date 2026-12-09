@@ -1,0 +1,487 @@
+---
+import Base from "@/layouts/Base.astro";
+import Quem from "@/components/Quem.astro";
+import Cases from "@/components/Cases.astro";
+import Rodape from "@/components/Rodape.astro";
+import { site, PLANOS, cheio, comIndicacao, comissaoTotal, pct } from "@/data/schema";
+import { brl, wa, withBase } from "@/lib/utils";
+
+const { precos, contato } = site;
+const c = precos.comissao;
+const desc = precos.descontoIndicacao;
+const ex = comIndicacao("A.tres");
+const propostaPath = withBase("proposta/");
+const waContato = wa(
+  "Oi, Pablo! Tenho uma indicação:\nNome: \nWhatsApp: \nObjetivo (qual prova): \nQuem paga: ",
+  contato.whatsapp,
+);
+const dadosCalc = JSON.stringify({
+  planos: PLANOS.map((p) => ({ id: p.id, nome: p.nome, cheio: cheio(p.id), ind: comIndicacao(p.id) })),
+  comissao: c,
+});
+
+const menu = [
+  { href: "#resumo", texto: "Resumo" },
+  { href: "#produto", texto: "O que você indica" },
+  { href: "#ganhos", texto: "Como você ganha" },
+  { href: "#indicar", texto: "Como indicar" },
+  { href: "#duvidas", texto: "Dúvidas" },
+];
+
+const regras = [
+  [
+    "Quando você recebe",
+    `Por Pix, em até ${precos.prazoPixDias} dias depois de cada pagamento do aluno. Se ele atrasar ou sair, a comissão acompanha: você só recebe sobre o que foi pago.`,
+  ],
+  [
+    "A comissão é por cliente",
+    "Vale sobre tudo o que o cliente indicado comprar comigo (mentoria, Plano Dúvidas, encontros avulsos, aulas), até a prova dele ou por até 12 meses.",
+  ],
+  [
+    "Validade da indicação",
+    `${precos.validadeIndicacaoDias} dias a partir do dia em que a pessoa me chama dizendo que veio por você (ou do dia em que você me manda o contato). Só conta se eu ainda não tiver falado com ela antes.`,
+  ],
+  ["Se você parar de indicar", "Continua recebendo pelos alunos que já trouxe, normalmente."],
+  [
+    "Indicação da indicação",
+    "Se o aluno que você trouxe indicar outra pessoa, essa nova indicação não gera comissão para você.",
+  ],
+];
+
+const duvidas = [
+  ["Preciso vender ou explicar preço?", "Não. Você manda a proposta e pronto. A conversa, o preço final e o contrato são comigo."],
+  [
+    "A pessoa precisa falar meu nome?",
+    "Sim, é o jeito mais simples: “vim por indicação de [seu nome]”. Se preferir, você mesmo me manda o contato. Vale o que chegar primeiro.",
+  ],
+  ["A comissão é sobre o preço cheio ou com desconto?", "Sobre o que o aluno de fato paga, já com o desconto de indicação."],
+  [
+    "Ganho se o aluno renovar?",
+    `Sim: ${pct(c.depois)} por mês a partir do 4º mês, enquanto ele continuar, até a prova ou por até 12 meses.`,
+  ],
+  ["Posso indicar mais de uma pessoa?", "Pode e deve. Cada aluno conta separado."],
+  ["Como sei que o aluno pagou?", `Eu te aviso a cada pagamento e mando o Pix da comissão em até ${precos.prazoPixDias} dias.`],
+  [
+    "E se eu já conhecer a pessoa e o Pablo também?",
+    "Se eu já tiver conversado com ela sobre a mentoria antes da sua indicação, a indicação não conta.",
+  ],
+];
+---
+
+<Base
+  titulo="Programa de indicação · Mentoria de estudos"
+  descricao="Indique um aluno para a mentoria do Pablo Carvalho: a pessoa ganha desconto e você ganha comissão todo mês."
+  menu={menu}
+>
+  <header class="relative overflow-hidden bg-navy text-on-navy">
+    <div
+      class="pointer-events-none absolute -top-32 -right-36 h-[340px] w-[340px] rounded-full border border-gold/45"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="wrap relative py-10 lg:py-14">
+      <div class="eyebrow">Programa de indicação · Mentoria de estudos</div>
+      <h1 class="mt-3 max-w-[18ch] text-[length:clamp(36px,9.5vw,60px)] leading-[1.05] text-[#f4efe4]">
+        Indique um aluno e ganhe {pct(c.inicial)} do que ele pagar
+      </h1>
+      <div class="rule"></div>
+      <p class="max-w-[46ch] text-[17px] text-[#e4dccb]">
+        Você só manda a proposta para quem tem perfil. Eu faço a conversa, fecho e acompanho o aluno. Você recebe
+        todo mês enquanto ele estiver comigo.
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_360px]">
+    <!-- Resumo: primeiro no celular; coluna fixa à direita no computador. -->
+    <aside id="resumo" class="scroll-mt-16 pt-9 lg:order-2 lg:pt-12">
+      <div class="lg:sticky lg:top-20">
+        <h2 class="mb-3 text-[length:clamp(26px,6.5vw,32px)] text-ink">Em 30 segundos</h2>
+        <div class="bg-navy p-5 text-on-navy">
+          <div class="text-[13px] font-semibold text-gold">Exemplo: aluno na opção A, pacote de 3 meses</div>
+          <div class="num mt-2 text-[length:clamp(40px,11vw,52px)] leading-none text-gold">
+            {brl(comissaoTotal(ex, 3))}
+          </div>
+          <p class="mt-2 text-[15px]">
+            Com a indicação, ele paga {brl(ex)} por mês. Você recebe {brl(ex * c.inicial)} por mês nos 3 primeiros
+            meses. Se ele continuar, segue recebendo {brl(ex * c.depois)} por mês.
+          </p>
+        </div>
+        <dl class="mt-3 border-t border-line text-[15px]">
+          <div class="border-b border-line py-3">
+            <dt class="font-semibold text-ink">O que é</dt>
+            <dd>Mentoria de estudos individual comigo, para vestibular e provas difíceis.</dd>
+          </div>
+          <div class="border-b border-line py-3">
+            <dt class="font-semibold text-ink">Seu papel</dt>
+            <dd>Mandar a proposta para quem tem perfil. Não precisa vender, explicar preço nem negociar.</dd>
+          </div>
+          <div class="border-b border-line py-3">
+            <dt class="font-semibold text-ink">O “cupom”</dt>
+            <dd>
+              A pessoa vê o preço cheio e, por ter vindo por você, paga <b class="text-ink">{brl(desc)} a menos por mês</b>.
+              O desconto entra no contrato.
+            </dd>
+          </div>
+          <div class="border-b border-line py-3">
+            <dt class="font-semibold text-ink">Registro</dt>
+            <dd>
+              Ela me chama dizendo <b class="text-ink">“vim por indicação de [seu nome]”</b>. Isso registra a
+              indicação no seu nome por {precos.validadeIndicacaoDias} dias.
+            </dd>
+          </div>
+          <div class="border-b border-line py-3">
+            <dt class="font-semibold text-ink">Você ganha</dt>
+            <dd>
+              {pct(c.inicial)} do que o aluno pagar nos 3 primeiros meses e {pct(c.depois)} a partir do 4º, enquanto ele
+              continuar. Pix em até {precos.prazoPixDias} dias depois de cada pagamento.
+            </dd>
+          </div>
+        </dl>
+        <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+          <a class="btn-claro" href="#mensagem">Pegar a mensagem pronta</a>
+          <a class="btn-linha" href={propostaPath}>Ver a proposta</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="min-w-0 lg:order-1">
+      <section id="produto" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">01</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">O que você está indicando</h2>
+        </div>
+        <p class="mb-3 text-lg">
+          Uma mentoria individual de estudos para quem vai encarar uma prova difícil: ITA, IME, USP, Insper, medicina
+          ou concursos.
+        </p>
+        <p class="mb-3">
+          Não é aula nem cursinho. É acompanhamento: eu entendo onde a pessoa está, monto um plano até a prova e
+          acompanho toda semana até ela conseguir estudar sozinha com segurança.
+        </p>
+        <p class="mb-3">
+          Começa com um <b class="text-ink">diagnóstico completo</b>: um raio-x de estudos, provas e simulados, rotina
+          e o lado emocional da preparação. Daí sai um plano por escrito até a prova. Depois vêm os
+          <b class="text-ink">encontros semanais de 50 minutos</b>: o aluno traz como foi a semana e onde travou, e eu
+          trago uma ferramenta ou estratégia preparada a partir do último encontro.
+        </p>
+        <p class="mb-3">
+          O método é por prioridade: primeiro o que mais cai e o que mais pesa na nota, ajustando semana a semana
+          conforme os simulados. O aluno recebe o plano até a prova, uma planilha do dia a dia, um painel semanal com
+          os números dos simulados e um material próprio com testes rápidos. Na opção B, ainda tem dúvidas no
+          WhatsApp respondidas em até 24h, todos os dias.
+        </p>
+
+        <h3 class="mt-9 mb-4 text-2xl text-ink">Quem acompanha</h3>
+        <Quem completo={false} />
+
+        <h3 class="mt-9 mb-4 text-2xl text-ink">Resultados</h3>
+        <Cases curto />
+
+        <h3 class="mt-9 mb-3 text-2xl text-ink">Quanto custa</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-[15px]">
+            <thead>
+              <tr class="border-b border-gold text-left text-[13px] text-ink">
+                <th class="py-2 pr-2 font-semibold">Opção</th>
+                <th class="px-2 py-2 text-right font-semibold">Preço cheio</th>
+                <th class="py-2 pl-2 text-right font-semibold">Com indicação</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                PLANOS.map((p) => (
+                  <tr class="border-b border-line">
+                    <td class="py-2.5 pr-2">{p.nome}</td>
+                    <td class="num px-2 py-2.5 text-right text-muted-ink">
+                      <s>{brl(cheio(p.id))}</s>
+                    </td>
+                    <td class="num py-2.5 pl-2 text-right text-ink">{brl(comIndicacao(p.id))}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-2 text-sm text-muted-ink">
+          Valores por mês. Opção A: mentoria. Opção B: mentoria + WhatsApp. A partir do 4º mês, o aluno pode passar
+          para o Plano Dúvidas ({brl(precos.duvidas)}/mês).
+        </p>
+        <div class="cartao mt-5">
+          <p class="mb-3">
+            É isso que a pessoa indicada vai receber: a proposta completa, com preços, método, ferramentas e
+            condições.
+          </p>
+          <a class="btn-linha" href={propostaPath}>Abrir a proposta</a>
+        </div>
+        <p class="mt-4 text-[15px] text-muted-ink">
+          Também dou aulas particulares de matemática e de música no mesmo formato ({brl(precos.aulas)}/mês).
+          Indicação dessas também conta.
+        </p>
+      </section>
+
+      <section id="ganhos" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">02</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Como você ganha</h2>
+        </div>
+        <p>
+          A comissão é sobre o que o aluno de fato paga, já com o desconto de indicação:
+          <b class="text-ink">{pct(c.inicial)} nos 3 primeiros meses</b> e
+          <b class="text-ink">{pct(c.depois)} a partir do 4º mês</b>, enquanto ele continuar.
+        </p>
+
+        <div class="cartao mt-5 grid gap-5" id="calc" data-calc={dadosCalc}>
+          <div>
+            <div class="mb-2 text-sm font-medium text-ink">Plano que o aluno fechou (já com indicação)</div>
+            <div class="grid grid-cols-2 gap-2" data-grupo="plano">
+              {
+                PLANOS.map((p, i) => (
+                  <button type="button" class="chip-opt text-left" data-v={p.id} aria-pressed={i === 0 ? "true" : "false"}>
+                    <span class="block text-xs">{p.nome}</span>
+                    <s class="text-xs">{brl(cheio(p.id))}</s> <b class="num font-normal">{brl(comIndicacao(p.id))}</b>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <div class="mb-2 text-sm font-medium text-ink">Quanto tempo o aluno fica</div>
+              <div class="grid grid-cols-4 gap-2" data-grupo="meses">
+                {
+                  [3, 6, 9, 12].map((m) => (
+                    <button type="button" class="chip-opt" data-v={m} aria-pressed={m === 6 ? "true" : "false"}>
+                      {m} m
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+            <div>
+              <div class="mb-2 text-sm font-medium text-ink">Quantos alunos você indica</div>
+              <div class="grid grid-cols-4 gap-2" data-grupo="qtd">
+                {
+                  [1, 2, 3, 5].map((q) => (
+                    <button type="button" class="chip-opt" data-v={q} aria-pressed={q === 1 ? "true" : "false"}>
+                      {q}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-px bg-gold/35 sm:grid-cols-4" aria-live="polite">
+            <div class="bg-navy p-3.5">
+              <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="1"></div>
+              <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">por mês nos 3 primeiros meses</div>
+            </div>
+            <div class="bg-navy p-3.5">
+              <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="2"></div>
+              <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">por mês a partir do 4º mês</div>
+            </div>
+            <div class="bg-navy p-3.5">
+              <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="3"></div>
+              <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">nos 3 primeiros meses</div>
+            </div>
+            <div class="bg-navy p-3.5">
+              <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="4"></div>
+              <div class="mt-1 text-[13px] leading-snug text-on-navy-muted" data-o="4k">no total</div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="mt-7 mb-2 font-sans text-base font-semibold text-ink">Tabela rápida (1 aluno)</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-[15px]">
+            <thead>
+              <tr class="border-b border-gold text-left text-[13px] text-ink">
+                <th class="py-2 pr-2 font-semibold">Plano</th>
+                <th class="px-2 py-2 text-right font-semibold">3 meses</th>
+                <th class="px-2 py-2 text-right font-semibold">6 meses</th>
+                <th class="py-2 pl-2 text-right font-semibold">12 meses</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                PLANOS.map((p) => (
+                  <tr class="border-b border-line">
+                    <td class="py-2.5 pr-2">{p.nome}</td>
+                    {[3, 6, 12].map((m) => (
+                      <td class="num px-2 py-2.5 text-right">{brl(comissaoTotal(comIndicacao(p.id), m))}</td>
+                    ))}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="mt-7 mb-2 font-sans text-base font-semibold text-ink">As regras</h3>
+        <ul class="border-t border-line text-[15px]">
+          {
+            regras.map(([t, d]) => (
+              <li class="border-b border-line py-3">
+                <b class="block text-ink">{t}</b>
+                {d}
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="indicar" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">03</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Como indicar</h2>
+        </div>
+        <ol class="[counter-reset:s]">
+          {
+            [
+              "Você manda a proposta para quem tem perfil, com a mensagem pronta abaixo.",
+              "A pessoa me chama no WhatsApp dizendo “vim por indicação de [seu nome]”. Isso registra a indicação no seu nome.",
+              "Eu faço uma conversa curta para entender o caso e fechar.",
+              "Fechou: contrato com o desconto escrito e primeiro mês pago.",
+              `Você recebe em até ${precos.prazoPixDias} dias depois de cada pagamento do aluno.`,
+            ].map((t, i) => (
+              <li class="relative border-t border-line py-3.5 pl-12">
+                <span class="num absolute top-3 left-0 grid h-8 w-8 place-items-center rounded-full border border-gold text-ink">
+                  {i + 1}
+                </span>
+                {t}
+              </li>
+            ))
+          }
+        </ol>
+
+        <div id="mensagem" data-desc={brl(desc)} class="mt-5 scroll-mt-20 bg-navy p-5 text-on-navy">
+          <div class="eyebrow">Mensagem pronta para mandar</div>
+          <p class="mt-3 border-l-2 border-gold pl-3.5 text-[15px] whitespace-pre-line text-[#f4efe4]" id="msg-texto">
+          </p>
+          <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+            <a class="btn-linha bg-gold text-navy hover:bg-gold-soft" id="msg-wa" href="#">Mandar pelo WhatsApp</a>
+            <button type="button" class="btn-linha text-on-navy" id="msg-copiar">Copiar mensagem</button>
+          </div>
+        </div>
+
+        <div class="cartao mt-4">
+          <h3 class="font-sans text-base font-semibold text-ink">Prefere me passar o contato?</h3>
+          <p class="mb-3 text-[15px]">
+            Também vale. Me manda no WhatsApp: nome, WhatsApp, objetivo (qual prova) e quem paga, se for um
+            responsável. A indicação fica no seu nome a partir desse dia.
+          </p>
+          <a class="btn-linha" href={waContato}>Mandar o contato no WhatsApp</a>
+        </div>
+
+        <div class="cartao mt-4">
+          <h3 class="font-sans text-base font-semibold text-ink">Indicação que mais fecha</h3>
+          <ul class="mt-2 list-disc pl-5 text-[15px]">
+            <li>Tem uma prova ou objetivo com data (vestibular, concurso)</li>
+            <li>Quer acompanhamento, não só aula de conteúdo</li>
+            <li>Tem um horário livre por semana para o encontro</li>
+            <li>Quem paga já sabe que é um acompanhamento mensal</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="duvidas" class="scroll-mt-16 pt-12">
+        <div class="mb-4 flex items-baseline gap-3.5">
+          <span class="sec-n">04</span>
+          <h2 class="text-[length:clamp(28px,7vw,36px)] leading-tight text-ink">Dúvidas</h2>
+        </div>
+        {
+          duvidas.map(([q, r]) => (
+            <details class="border-t border-line py-3">
+              <summary class="min-h-7 cursor-pointer font-medium text-ink">{q}</summary>
+              <p class="mt-2 text-[15px]">{r}</p>
+            </details>
+          ))
+        }
+        <details class="border-y border-line py-3">
+          <summary class="min-h-7 cursor-pointer font-medium text-ink">Ficou alguma dúvida?</summary>
+          <p class="mt-2 text-[15px]">
+            Me chama no WhatsApp: <a class="text-gold-ink" href={`https://wa.me/${contato.whatsapp}`}
+              >{contato.whatsappTexto}</a
+            >.
+          </p>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <Rodape />
+
+  <div
+    slot="fixo"
+    class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-gold/60 bg-navy p-3 lg:hidden"
+  >
+    <a class="btn-linha flex-1 text-on-navy" href="#ganhos">Quanto ganho</a>
+    <a class="btn-linha flex-1 bg-gold text-navy hover:bg-gold-soft" href="#mensagem">Mensagem pronta</a>
+  </div>
+</Base>
+
+<script>
+  import { brl, wa } from "@/lib/utils";
+
+  type Plano = { id: string; nome: string; cheio: number; ind: number };
+  type Dados = { planos: Plano[]; comissao: { inicial: number; depois: number; mesesIniciais: number } };
+
+  const calc = document.getElementById("calc");
+  if (calc?.dataset.calc) {
+    const d = JSON.parse(calc.dataset.calc) as Dados;
+    const c = d.comissao;
+    const st = { plano: d.planos[0]?.id ?? "A.tres", meses: 6, qtd: 1 };
+    const out = (k: string) => calc.querySelector<HTMLElement>(`[data-o="${k}"]`);
+
+    const conta = () => {
+      const p = d.planos.find((x) => x.id === st.plano)?.ind ?? 0;
+      const ini = Math.min(st.meses, c.mesesIniciais);
+      const dep = Math.max(st.meses - c.mesesIniciais, 0);
+      const set = (k: string, t: string) => {
+        const el = out(k);
+        if (el) el.textContent = t;
+      };
+      set("1", brl(p * c.inicial * st.qtd));
+      set("2", dep ? brl(p * c.depois * st.qtd) : "—");
+      set("3", brl(p * c.inicial * ini * st.qtd));
+      set("4", brl((p * c.inicial * ini + p * c.depois * dep) * st.qtd));
+      set("4k", `no total, em ${st.meses} meses${st.qtd > 1 ? `, com ${st.qtd} alunos` : ""}`);
+    };
+
+    calc.querySelectorAll<HTMLElement>("[data-grupo]").forEach((g) => {
+      const chave = g.dataset.grupo as "plano" | "meses" | "qtd";
+      g.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+        b.addEventListener("click", () => {
+          g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          const v = b.dataset.v ?? "";
+          if (chave === "plano") st.plano = v;
+          else st[chave] = Number(v);
+          conta();
+        }),
+      );
+    });
+    conta();
+  }
+
+  // Mensagem pronta com o link da proposta montado a partir do endereço desta página.
+  const link = new URL("../proposta/", window.location.href).href;
+  const desc = document.getElementById("mensagem")?.dataset.desc ?? "";
+  const texto =
+    "Oi! Um amigo meu, o Pablo (Engenharia no ITA, professor no IMPA), faz mentoria de estudos para vestibular e provas difíceis. " +
+    `Dá uma olhada na proposta dele: ${link}\n\n` +
+    `Se fizer sentido, chama ele no WhatsApp e fala que veio por indicação minha: você paga ${desc} a menos por mês.`;
+  const caixa = document.getElementById("msg-texto");
+  if (caixa) caixa.textContent = texto;
+  const aWa = document.getElementById("msg-wa") as HTMLAnchorElement | null;
+  if (aWa) aWa.href = wa(texto);
+  const bCopiar = document.getElementById("msg-copiar");
+  bCopiar?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(texto);
+      bCopiar.textContent = "Copiado ✓";
+    } catch {
+      bCopiar.textContent = "Selecione e copie o texto acima";
+    }
+    setTimeout(() => (bCopiar.textContent = "Copiar mensagem"), 2500);
+  });
+</script>
