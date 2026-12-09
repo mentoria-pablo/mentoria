@@ -1,17 +1,19 @@
 ---
-import { site, comIndicacao, comissaoTotal, economiaIndicacao, pct } from "@/data/schema";
+import { site, cheio, comIndicacao, comissaoTotal, economiaIndicacao, pct } from "@/data/schema";
 import { brl, withBase } from "@/lib/utils";
 
 const { precos } = site;
 const c = precos.comissao;
 const ex = comIndicacao("A");
 const diag = precos.diagnostico.indicacao;
+const cheioA = cheio("A");
+const diagCheio = precos.diagnostico.cheio;
 const itens = [
   ["O que é", "Mentoria de estudos individual comigo, guiada por dados, para vestibular e provas difíceis."],
   ["Seu papel", "Mandar a proposta para quem tem perfil. Não precisa vender, explicar preço nem negociar."],
   [
-    "O “cupom”",
-    `A pessoa vê o preço cheio e, por ter vindo por você, paga menos: economiza ${brl(economiaIndicacao("A"))} ou mais nos ${c.mesesIniciais} primeiros meses. Entra no contrato.`,
+    "Sua carta na manga",
+    `A proposta mostra só o preço cheio. Você tem uma condição especial para oferecer se quiser (economia de ${brl(economiaIndicacao("A"))} ou mais nos ${c.mesesIniciais} primeiros meses). Ofereceu? Ela entra no contrato. Não ofereceu? O aluno paga o cheio e você ganha mais.`,
   ],
   [
     "Registro",
@@ -38,7 +40,7 @@ const itens = [
       }
     </dl>
     <div class="bg-navy p-5 text-on-navy">
-      <div class="text-[13px] font-semibold text-gold">Exemplo: 1 aluno na opção A por 3 meses</div>
+      <div class="text-[13px] font-semibold text-gold">Exemplo: 1 aluno na opção A por 3 meses, com a condição</div>
       <div class="num mt-2 text-[length:clamp(40px,11vw,52px)] leading-none text-gold">
         {brl(comissaoTotal(ex, 3, diag))}
       </div>
@@ -46,6 +48,7 @@ const itens = [
         Ele paga {brl(ex)}/mês + {brl(diag)} de diagnóstico. Você recebe {brl(ex * c.inicial)}/mês nos 3 primeiros
         meses, mais {brl(diag * c.inicial)} do diagnóstico. Se ele continuar, segue recebendo {brl(ex * c.depois)}/mês.
       </p>
+      <p class="mt-2 text-sm text-on-navy-muted">Sem a condição (preço cheio): {brl(comissaoTotal(cheioA, 3, diagCheio))}.</p>
     </div>
   </div>
 

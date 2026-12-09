@@ -45,7 +45,7 @@ const { precos } = site;
         <tr class="border-b border-gold text-left text-[13px] text-ink">
           <th class="py-2 pr-2 font-semibold">Opção</th>
           <th class="px-2 py-2 text-right font-semibold">Preço cheio</th>
-          <th class="py-2 pl-2 text-right font-semibold">Com indicação</th>
+          <th class="py-2 pl-2 text-right font-semibold">Condição especial</th>
         </tr>
       </thead>
       <tbody>
@@ -53,23 +53,22 @@ const { precos } = site;
           PLANOS.map((p) => (
             <tr class="border-b border-line">
               <td class="py-2.5 pr-2">{p.curto} (por mês)</td>
-              <td class="num px-2 py-2.5 text-right text-muted-ink">
-                <s>{brl(cheio(p.id))}</s>
-              </td>
+              <td class="num px-2 py-2.5 text-right text-ink">{brl(cheio(p.id))}</td>
               <td class="num py-2.5 pl-2 text-right text-ink">{brl(comIndicacao(p.id))}</td>
             </tr>
           ))
         }
         <tr class="border-b border-line">
           <td class="py-2.5 pr-2">Diagnóstico (uma vez)</td>
-          <td class="num px-2 py-2.5 text-right text-muted-ink"><s>{brl(precos.diagnostico.cheio)}</s></td>
+          <td class="num px-2 py-2.5 text-right text-ink">{brl(precos.diagnostico.cheio)}</td>
           <td class="num py-2.5 pl-2 text-right text-ink">{brl(precos.diagnostico.indicacao)}</td>
         </tr>
       </tbody>
     </table>
   </div>
   <p class="mt-2 text-sm text-muted-ink">
-    A partir do 4º mês, o aluno pode passar para o Plano Dúvidas ({brl(precos.duvidas)}/mês). Também dou aulas
+    A proposta que a pessoa recebe mostra só o preço cheio. A condição especial é sua: só vale se você oferecer e me
+    avisar. A partir do 4º mês, o aluno pode passar para o Plano Dúvidas ({brl(precos.duvidas)}/mês). Também dou aulas
     particulares de matemática e de música ({brl(precos.aulas)}/mês); indicação dessas também conta.
   </p>
   <a class="btn-linha mt-4" href={withBase("proposta/")}>Abrir a proposta completa</a>

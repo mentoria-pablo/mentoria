@@ -7,8 +7,9 @@ const { precos } = site;
 const c = precos.comissao;
 const diag = precos.diagnostico.indicacao;
 const dadosCalc = JSON.stringify({
-  planos: PLANOS.map((p) => ({ id: p.id, ind: comIndicacao(p.id) })),
+  planos: PLANOS.map((p) => ({ id: p.id, ind: comIndicacao(p.id), cheio: cheio(p.id) })),
   diag,
+  diagCheio: precos.diagnostico.cheio,
   comissao: c,
 });
 const regras = [
@@ -37,16 +38,23 @@ const regras = [
 
   <div class="cartao mt-6 grid gap-5" id="calc" data-calc={dadosCalc} data-noswipe>
     <div>
-      <div class="mb-2 text-sm font-medium text-ink">Plano que o aluno fechou (já com indicação)</div>
+      <div class="mb-2 text-sm font-medium text-ink">Plano que o aluno fechou</div>
       <div class="grid grid-cols-2 gap-2" data-grupo="plano">
         {
           PLANOS.map((p, i) => (
             <button type="button" class="chip-opt text-left" data-v={p.id} aria-pressed={i === 0 ? "true" : "false"}>
               <span class="block text-xs">{p.curto}</span>
-              <s class="text-xs">{brl(cheio(p.id))}</s> <b class="num font-normal">{brl(comIndicacao(p.id))}</b>
+              <b class="num font-normal">{brl(cheio(p.id))}</b>
             </button>
           ))
         }
+      </div>
+    </div>
+    <div>
+      <div class="mb-2 text-sm font-medium text-ink">Você ofereceu a condição especial?</div>
+      <div class="grid grid-cols-2 gap-2" data-grupo="cond">
+        <button type="button" class="chip-opt" data-v="1" aria-pressed="true">Sim (aluno paga menos)</button>
+        <button type="button" class="chip-opt" data-v="0" aria-pressed="false">Não (preço cheio)</button>
       </div>
     </div>
     <div class="grid gap-5 sm:grid-cols-2">
@@ -108,11 +116,14 @@ const regras = [
       </thead>
       <tbody>
         {
-          PLANOS.map((p) => (
+          PLANOS.flatMap((p) => [
+            { nome: `${p.curto} · com a condição`, mensal: comIndicacao(p.id), d: diag },
+            { nome: `${p.curto} · preço cheio`, mensal: cheio(p.id), d: precos.diagnostico.cheio },
+          ]).map((l) => (
             <tr class="border-b border-line">
-              <td class="py-2.5 pr-2">{p.curto}</td>
+              <td class="py-2.5 pr-2">{l.nome}</td>
               {[3, 6, 12].map((m) => (
-                <td class="num px-2 py-2.5 text-right">{brl(comissaoTotal(comIndicacao(p.id), m, diag))}</td>
+                <td class="num px-2 py-2.5 text-right">{brl(comissaoTotal(l.mensal, m, l.d))}</td>
               ))}
             </tr>
           ))
@@ -137,8 +148,9 @@ const regras = [
   import { brl } from "@/lib/utils";
 
   type Dados = {
-    planos: { id: string; ind: number }[];
+    planos: { id: string; ind: number; cheio: number }[];
     diag: number;
+    diagCheio: number;
     comissao: { inicial: number; depois: number; mesesIniciais: number };
   };
 
@@ -146,17 +158,18 @@ const regras = [
   if (calc?.dataset.calc) {
     const d = JSON.parse(calc.dataset.calc) as Dados;
     const c = d.comissao;
-    const st = { plano: d.planos[0]?.id ?? "A", meses: 6, qtd: 1 };
+    const st = { plano: d.planos[0]?.id ?? "A", meses: 6, qtd: 1, cond: 1 };
     const set = (k: string, t: string) => {
       const el = calc.querySelector<HTMLElement>(`[data-o="${k}"]`);
       if (el) el.textContent = t;
     };
 
     const conta = () => {
-      const p = d.planos.find((x) => x.id === st.plano)?.ind ?? 0;
+      const pl = d.planos.find((x) => x.id === st.plano);
+      const p = (st.cond ? pl?.ind : pl?.cheio) ?? 0;
       const ini = Math.min(st.meses, c.mesesIniciais);
       const dep = Math.max(st.meses - c.mesesIniciais, 0);
-      const diag = d.diag * c.inicial;
+      const diag = (st.cond ? d.diag : d.diagCheio) * c.inicial;
       set("1", brl(p * c.inicial * st.qtd));
       set("2", dep ? brl(p * c.depois * st.qtd) : "—");
       set("3", brl((p * c.inicial * ini + diag) * st.qtd));
@@ -165,7 +178,7 @@ const regras = [
     };
 
     calc.querySelectorAll<HTMLElement>("[data-grupo]").forEach((g) => {
-      const chave = g.dataset.grupo as "plano" | "meses" | "qtd";
+      const chave = g.dataset.grupo as "plano" | "meses" | "qtd" | "cond";
       g.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
         b.addEventListener("click", () => {
           g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

@@ -1,9 +1,8 @@
 ---
-import { site, PLANOS, cheio, comIndicacao, economiaIndicacao } from "@/data/schema";
-import { brl, wa } from "@/lib/utils";
+import { site, PLANOS, cheio } from "@/data/schema";
+import { brl } from "@/lib/utils";
 
-const { precos, contato } = site;
-const waIndicacao = wa("Oi Pablo, vim por indicação de ", contato.whatsapp);
+const { precos } = site;
 const meses = precos.comissao.mesesIniciais;
 ---
 
@@ -33,31 +32,3 @@ const meses = precos.comissao.mesesIniciais;
   <b class="text-ink">Diagnóstico inicial: {brl(precos.diagnostico.cheio)}</b>, uma vez só, no começo. Compromisso
   inicial de {meses} meses; depois, mês a mês.
 </p>
-
-<div class="mt-5 bg-navy p-5 text-on-navy">
-  <div class="eyebrow">Veio por indicação?</div>
-  <p class="mt-2 text-[15px]">Quem chega indicado por alguém tem condição especial, escrita no contrato:</p>
-  <ul class="mt-3 grid gap-px bg-gold/30 text-sm sm:grid-cols-3">
-    {
-      PLANOS.map((p) => (
-        <li class="bg-navy-2 px-3 py-2.5">
-          <div class="text-xs text-on-navy-muted">{p.curto}</div>
-          <s class="text-xs text-on-navy-muted">{brl(cheio(p.id))}</s>{" "}
-          <b class="num text-xl font-normal text-gold">{brl(comIndicacao(p.id))}</b>
-          <span class="text-xs text-on-navy-muted">/mês</span>
-        </li>
-      ))
-    }
-    <li class="bg-navy-2 px-3 py-2.5">
-      <div class="text-xs text-on-navy-muted">Diagnóstico</div>
-      <s class="text-xs text-on-navy-muted">{brl(precos.diagnostico.cheio)}</s>{" "}
-      <b class="num text-xl font-normal text-gold">{brl(precos.diagnostico.indicacao)}</b>
-    </li>
-  </ul>
-  <p class="mt-3 text-[15px]">
-    Economia de <b class="num text-lg font-normal text-gold">{brl(economiaIndicacao("A"))}</b> (opção A) a
-    <b class="num text-lg font-normal text-gold">{brl(economiaIndicacao("B"))}</b> (opção B) nos {meses} primeiros meses.
-  </p>
-  <p class="mt-2 text-sm">Para usar, é só me dizer no WhatsApp: “vim por indicação de [nome]”.</p>
-  <a class="btn-linha mt-3 w-full text-on-navy" href={waIndicacao}>Vim por indicação</a>
-</div>
