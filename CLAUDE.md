@@ -1,16 +1,25 @@
 # Mentoria: regras do projeto
 
-Site estático com duas páginas para mandar por link (no lugar de documentos soltos):
+Site estático com duas áreas para mandar por link (no lugar de documentos soltos). Cada área é um conjunto de
+abas, e **cada aba é uma página própria** (padrão do site da Kithara: "ou é lateral, ou não é"; nada de âncora que
+rola a página). Abas definidas em `src/lib/abas.ts`, layout em `src/layouts/Secoes.astro`.
 
-- `/proposta/`: proposta comercial da mentoria de estudos para o lead (preço cheio + desconto de indicação).
-- `/indicacao/`: página única para o indicador (BDR): resumo, o produto e como ele ganha (calculadora).
+- `/proposta/` (resumo e preços), `/proposta/como-funciona/`, `/proposta/o-que-voce-recebe/`, `/proposta/quem/`,
+  `/proposta/condicoes/`: proposta comercial para o lead.
+- `/indicacao/` (resumo), `/indicacao/produto/`, `/indicacao/ganhos/` (calculadora), `/indicacao/como-indicar/`
+  (mensagem pronta), `/indicacao/duvidas/`: área do indicador (BDR).
+- Navegação: lateral no computador; no celular, barra de abas no topo + swipe para os lados + anterior/próxima no
+  fim. Sem animação de blocos surgindo ao rolar. Troca de página com view transition (CSS).
+- Posicionamento: mentoria **guiada por dados** — toda semana o aluno e a família veem onde ele está. Os "prints" do
+  produto são exemplos interativos com dados fictícios (`Ferramentas.astro`, `ResumoSemana.astro`).
 
 ## Regras de conteúdo
 
 - **Preço só em `src/data/site.json`** (validado por `src/data/schema.ts`). Nunca escrever valor à mão nas páginas.
-- Modelo de indicação: preço cheio na proposta; quem chega dizendo "vim por indicação de [nome]" paga
-  `descontoIndicacao` a menos por mês, escrito no contrato. Comissão do indicador sobre o que o aluno paga de fato:
-  10% nos 3 primeiros meses, 5% depois (até a prova ou 12 meses).
+- Modelo de preço (09/12/2026): cada item tem `cheio` (quem chega direto, preço real praticado) e `indicacao`
+  (quem diz "vim por indicação de [nome]", escrito no contrato). Opções A e B mensais + diagnóstico cobrado uma vez.
+  Compromisso inicial de 3 meses, depois mês a mês (não existe mais "até a prova"). Comissão do indicador sobre o
+  que o aluno paga de fato, diagnóstico incluso: 10% nos 3 primeiros meses, 5% depois (até a prova ou 12 meses).
 - Não mostrar piso de negociação nem hora efetiva.
 - Cases sem nomes de alunos; não publicar dado de aluno (nome, nota, contrato). O repositório é público.
 - Páginas com `noindex,nofollow`.

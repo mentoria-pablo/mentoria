@@ -1,0 +1,26 @@
+---
+import Secoes from "@/layouts/Secoes.astro";
+import Titulo from "@/components/Titulo.astro";
+import Quem from "@/components/Quem.astro";
+import Cases from "@/components/Cases.astro";
+import BarraProposta from "@/components/BarraProposta.astro";
+---
+
+<Secoes
+  titulo="Quem e resultados · Proposta de mentoria"
+  descricao="Quem vai te acompanhar e alunos que já passaram pela mentoria."
+  grupo="proposta"
+  atual="quem"
+>
+  <Titulo n="04" titulo="Quem vai te acompanhar" />
+  <div class="mt-6"><Quem /></div>
+
+  <h2 class="mt-12 mb-3 text-[length:clamp(26px,6.5vw,34px)] text-ink">Quem eu já acompanhei</h2>
+  <p class="mb-4 text-lg">
+    Provas diferentes, pontos de partida diferentes. O que se repete é o método: entender onde a pessoa está e montar o
+    plano em volta dela.
+  </p>
+  <Cases />
+
+  <BarraProposta slot="fixo" />
+</Secoes>

@@ -1,0 +1,273 @@
+---
+// Exemplos interativos do que o aluno recebe. Aluno e números fictícios.
+import ResumoSemana from "@/components/ResumoSemana.astro";
+const ciclos = [
+  { g: "Base · semanas 1–13", m: [16, 16, 8], f: "Química mais leve no início para recuperar a base de física." },
+  { g: "Treino · semanas 14–26", m: [14, 18, 10], f: "Listas toda semana e um simulado por quinzena." },
+  { g: "Reta final · semanas 27–34", m: [8, 8, 6], f: "Menos aula nova, simulado toda semana e revisão dos erros." },
+];
+const materias = ["Matemática", "Física", "Química"];
+const cores = ["#16284a", "#b8975a", "#7c8b6f"];
+const serie = [
+  { nome: "Mat", cor: "#16284a", v: [50, 58, 54, 67, 75] },
+  { nome: "Fís", cor: "#b8975a", v: [42, 38, 58, 55, 67] },
+  { nome: "Quí", cor: "#7c8b6f", v: [50, 61, 47, 58, 67] },
+];
+const X = (i: number) => 34 + i * 62;
+const Y = (v: number) => 128 - (v - 30) * 2.2;
+---
+
+<p class="text-sm text-muted-ink">Mexa nos exemplos: o aluno e os números são fictícios.</p>
+<p class="mt-1 text-sm text-muted-ink sm:hidden">Arraste os cartões para o lado →</p>
+
+<!-- Celular: carrossel com arraste (não troca de aba). Tela grande: grade 2 colunas. -->
+<div
+  data-noswipe
+  class="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0"
+>
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">1 · Plano até a prova</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">O plano macro, por escrito</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">
+              Sai do diagnóstico: ciclos até a prova, com meta por quinzena em cada matéria.
+            </p>
+            <div class="mt-auto border border-line bg-paper text-[13px]" id="plano">
+              <div class="seg flex border-b border-line">
+                {
+                  ciclos.map((_, i) => (
+                    <button type="button" data-c={i} aria-pressed={i === 0 ? "true" : "false"}>
+                      Ciclo {i + 1}
+                    </button>
+                  ))
+                }
+              </div>
+              {
+                ciclos.map((c, i) => (
+                  <div data-ciclo={i} hidden={i !== 0}>
+                    <div class="px-3 pt-2.5 text-xs font-semibold tracking-[0.12em] text-gold-ink uppercase">
+                      {c.g}
+                    </div>
+                    {materias.map((m, j) => (
+                      <div class="grid grid-cols-[78px_1fr_58px] items-center gap-2 px-3 py-1.5">
+                        <span>{m}</span>
+                        <div class="h-1.5 bg-line">
+                          <div
+                            class="h-full"
+                            style={`width:${((c.m[j] ?? 0) / 20) * 100}%;background:${cores[j]}`}
+                          />
+                        </div>
+                        <b class="num text-right font-normal text-ink">{c.m[j]} aulas</b>
+                      </div>
+                    ))}
+                    <div class="mt-1.5 border-t border-line px-3 py-2 text-[12.5px] text-muted-ink">{c.f}</div>
+                  </div>
+                ))
+              }
+            </div>
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">2 · Planilha do dia a dia</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Onde você marca o que fez</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">Toque nas caixinhas.</p>
+            <div class="mt-auto border border-line bg-paper text-[13px]" id="planilha">
+              <div
+                class="grid grid-cols-[1fr_54px_44px] gap-2 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-muted-ink uppercase"
+              >
+                <span>Aula</span><span>Prior.</span><span>Feito</span>
+              </div>
+              {
+                [
+                  ["Física · Dinâmica 3", "Alta", true],
+                  ["Mat · Trigonometria 5", "Alta", true],
+                  ["Física · Energia 1", "Média", false],
+                  ["Química · Soluções 2", "Baixa", false],
+                ].map(([a, p, f]) => (
+                  <div class="grid grid-cols-[1fr_54px_44px] items-center gap-2 border-t border-line px-3 py-1.5">
+                    <span>{a}</span>
+                    <span>{p}</span>
+                    <button
+                      type="button"
+                      class="ck grid h-9 w-9 place-items-center justify-self-center"
+                      aria-pressed={f ? "true" : "false"}
+                      aria-label={`Marcar ${a} como feita`}
+                    >
+                      <span class="grid h-5 w-5 place-items-center border border-[#b9bec6] bg-white text-xs text-transparent" />
+                    </button>
+                  </div>
+                ))
+              }
+              <div class="border-t border-line px-3 py-2 text-[12.5px] text-muted-ink" id="planilha-soma"></div>
+            </div>
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">3 · Painel semanal</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Seus números, toda segunda</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">% de acerto nos simulados, por matéria.</p>
+            <div class="mt-auto border border-line bg-paper">
+              <div class="flex gap-2 px-3 pt-2.5 text-xs">
+                {
+                  serie.map((s) => (
+                    <span class="inline-flex items-center gap-1.5">
+                      <i class="inline-block h-2 w-2 rounded-full" style={`background:${s.cor}`} />
+                      {s.nome}
+                    </span>
+                  ))
+                }
+              </div>
+              <svg viewBox="0 0 300 150" class="block h-auto w-full px-1.5 pt-1" role="img" aria-label="Evolução do acerto por matéria">
+                {
+                  [40, 60, 80].map((v) => (
+                    <g>
+                      <line x1="30" x2="296" y1={Y(v)} y2={Y(v)} stroke="var(--line)" />
+                      <text x="2" y={Y(v) + 3} font-size="10" fill="#8a8c92">
+                        {v}%
+                      </text>
+                    </g>
+                  ))
+                }
+                {
+                  [0, 1, 2, 3, 4].map((i) => (
+                    <text x={X(i) - 6} y="146" font-size="10" fill="#8a8c92">
+                      S{i + 1}
+                    </text>
+                  ))
+                }
+                {
+                  serie.map((s) => (
+                    <g>
+                      <polyline
+                        points={s.v.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}
+                        fill="none"
+                        stroke={s.cor}
+                        stroke-width="2"
+                      />
+                      {s.v.map((v, i) => (
+                        <circle cx={X(i)} cy={Y(v)} r="3" fill="#fff" stroke={s.cor} stroke-width="1.5" />
+                      ))}
+                    </g>
+                  ))
+                }
+              </svg>
+              <div class="border-t border-line px-3 py-2 text-[12.5px]">
+                Física saiu de 42% para 67% em 5 simulados.
+              </div>
+            </div>
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">4 · Resumo para a família</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Quem paga acompanha junto</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">
+              Toda segunda, um resumo curto da semana para você e, se quiserem, para seus pais.
+            </p>
+            <ResumoSemana class="mt-auto" />
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">5 · Diário da semana</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Um check-in de 1 minuto por dia</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">
+              Num grupo só seu, você registra o que fez e onde travou. Eu leio antes de cada encontro.
+            </p>
+            <div class="mt-auto grid gap-2 border border-line bg-[#ece5d8] p-3 text-[13px] dark:bg-[#1a2538]">
+              <div class="ml-6 bg-[#dcf2d0] px-3 py-2 text-[#1f2a1c]">
+                ✓ Dinâmica 3 (teoria + exercícios)<br />✗ Química: não deu<br />Amanhã: Energia 1
+                <div class="mt-1 text-right text-[10.5px] text-[#5d6a58]">ter · 21:40</div>
+              </div>
+              <div class="ml-6 bg-[#dcf2d0] px-3 py-2 text-[#1f2a1c]">
+                ✓ Energia 1<br />Travei no exercício 14 (plano inclinado)
+                <div class="mt-1 text-right text-[10.5px] text-[#5d6a58]">qua · 22:05</div>
+              </div>
+              <div class="text-center text-[11px] text-muted-ink">O ponto em que travou vira pauta do encontro.</div>
+            </div>
+          </article>
+
+          <article class="cartao flex w-[86%] shrink-0 snap-start flex-col sm:w-auto">
+            <div class="eyebrow">6 · Material próprio</div>
+            <h3 class="mt-1.5 text-[22px] text-ink">Teoria com teste rápido</h3>
+            <p class="mb-3 text-[14.5px] text-muted-ink">Cada etapa termina num teste para você saber se pode avançar.</p>
+            <div class="mt-auto border border-line bg-paper" id="quiz">
+              <p class="px-3 pt-3 text-[15px] text-ink">
+                Se T<sub>0</sub> = 0 e T<sub>n+1</sub> = 2T<sub>n</sub> + 1, quanto vale T<sub>5</sub>?
+              </p>
+              <div class="grid grid-cols-2 gap-2 p-3">
+                {
+                  [
+                    ["15", 0],
+                    ["31", 1],
+                    ["32", 0],
+                    ["63", 0],
+                  ].map(([t, ok]) => (
+                    <button type="button" data-ok={ok} class="num min-h-11 border border-line bg-card text-lg text-ink">
+                      {t}
+                    </button>
+                  ))
+                }
+              </div>
+              <p class="px-3 pb-3 text-[12.5px] text-muted-ink" id="quiz-fb" aria-live="polite">Escolha uma opção.</p>
+            </div>
+          </article>
+</div>
+
+<script>
+  // Plano: troca de ciclo
+  const plano = document.getElementById("plano");
+  plano?.querySelectorAll<HTMLButtonElement>("button[data-c]").forEach((b) => {
+    b.addEventListener("click", () => {
+      plano.querySelectorAll<HTMLButtonElement>("button[data-c]").forEach((x) =>
+        x.setAttribute("aria-pressed", String(x === b)),
+      );
+      plano.querySelectorAll<HTMLElement>("[data-ciclo]").forEach((d) => {
+        d.hidden = d.dataset.ciclo !== b.dataset.c;
+      });
+    });
+  });
+
+  // Planilha: caixinhas
+  const soma = document.getElementById("planilha-soma");
+  const caixas = [...document.querySelectorAll<HTMLButtonElement>("#planilha .ck")];
+  function pinta() {
+    caixas.forEach((c) => {
+      const on = c.getAttribute("aria-pressed") === "true";
+      const s = c.firstElementChild as HTMLElement | null;
+      if (s) {
+        s.style.background = on ? "#3f6b4e" : "#fff";
+        s.style.borderColor = on ? "#3f6b4e" : "#b9bec6";
+        s.style.color = on ? "#fff" : "transparent";
+        s.textContent = "✓";
+      }
+    });
+    const n = caixas.filter((c) => c.getAttribute("aria-pressed") === "true").length;
+    if (soma) soma.textContent = `${n} de ${caixas.length} aulas da semana feitas`;
+  }
+  caixas.forEach((c) =>
+    c.addEventListener("click", () => {
+      c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"));
+      pinta();
+    }),
+  );
+  pinta();
+
+  // Teste rápido
+  const fb = document.getElementById("quiz-fb");
+  const ops = [...document.querySelectorAll<HTMLButtonElement>("#quiz button")];
+  ops.forEach((b) =>
+    b.addEventListener("click", () => {
+      ops.forEach((x) => {
+        x.style.background = "";
+        x.style.color = "";
+        x.style.borderColor = "";
+      });
+      const ok = b.dataset.ok === "1";
+      b.style.background = ok ? "#3f6b4e" : "#f3e2de";
+      b.style.color = ok ? "#fff" : "#9b3b33";
+      b.style.borderColor = ok ? "#3f6b4e" : "#9b3b33";
+      if (fb)
+        fb.textContent = ok
+          ? "Isso. Somando 1 dos dois lados, T + 1 dobra a cada passo: T₅ + 1 = 2⁵, então T₅ = 31."
+          : "Ainda não. Dica: olhe para T + 1 em vez de T.";
+    }),
+  );
+</script>

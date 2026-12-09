@@ -1,0 +1,192 @@
+---
+import Secoes from "@/layouts/Secoes.astro";
+import Titulo from "@/components/Titulo.astro";
+import BarraIndicacao from "@/components/BarraIndicacao.astro";
+import { site, PLANOS, cheio, comIndicacao, comissaoTotal, pct } from "@/data/schema";
+import { brl } from "@/lib/utils";
+
+const { precos } = site;
+const c = precos.comissao;
+const diag = precos.diagnostico.indicacao;
+const dadosCalc = JSON.stringify({
+  planos: PLANOS.map((p) => ({ id: p.id, ind: comIndicacao(p.id) })),
+  diag,
+  comissao: c,
+});
+const regras = [
+  [
+    "Quando você recebe",
+    `Por Pix, em até ${precos.prazoPixDias} dias depois de cada pagamento do aluno. Se ele atrasar ou sair, a comissão acompanha: você só recebe sobre o que foi pago.`,
+  ],
+  [
+    "A comissão é por cliente",
+    "Vale sobre tudo o que o cliente indicado comprar comigo (diagnóstico, mentoria, Plano Dúvidas, encontros avulsos, aulas), até a prova dele ou por até 12 meses.",
+  ],
+  [
+    "Validade da indicação",
+    `${precos.validadeIndicacaoDias} dias a partir do dia em que a pessoa me chama dizendo que veio por você (ou do dia em que você me manda o contato). Só conta se eu ainda não tiver falado com ela antes.`,
+  ],
+  ["Se você parar de indicar", "Continua recebendo pelos alunos que já trouxe, normalmente."],
+  ["Indicação da indicação", "Se o aluno que você trouxe indicar outra pessoa, essa nova indicação não gera comissão para você."],
+];
+---
+
+<Secoes
+  titulo="Como você ganha · Programa de indicação"
+  descricao="Comissão de 10% nos 3 primeiros meses e 5% depois, com calculadora."
+  grupo="indicacao"
+  atual="ganhos"
+>
+  <Titulo
+    n="03"
+    titulo="Como você ganha"
+    sub={`${pct(c.inicial)} do que o aluno pagar nos ${c.mesesIniciais} primeiros meses (diagnóstico incluso) e ${pct(c.depois)} a partir do ${c.mesesIniciais + 1}º, enquanto ele continuar.`}
+  />
+
+  <div class="cartao mt-6 grid gap-5" id="calc" data-calc={dadosCalc} data-noswipe>
+    <div>
+      <div class="mb-2 text-sm font-medium text-ink">Plano que o aluno fechou (já com indicação)</div>
+      <div class="grid grid-cols-2 gap-2" data-grupo="plano">
+        {
+          PLANOS.map((p, i) => (
+            <button type="button" class="chip-opt text-left" data-v={p.id} aria-pressed={i === 0 ? "true" : "false"}>
+              <span class="block text-xs">{p.curto}</span>
+              <s class="text-xs">{brl(cheio(p.id))}</s> <b class="num font-normal">{brl(comIndicacao(p.id))}</b>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <div class="mb-2 text-sm font-medium text-ink">Quanto tempo o aluno fica</div>
+        <div class="grid grid-cols-4 gap-2" data-grupo="meses">
+          {
+            [3, 6, 9, 12].map((m) => (
+              <button type="button" class="chip-opt" data-v={m} aria-pressed={m === 6 ? "true" : "false"}>
+                {m} m
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <div class="mb-2 text-sm font-medium text-ink">Quantos alunos você indica</div>
+        <div class="grid grid-cols-4 gap-2" data-grupo="qtd">
+          {
+            [1, 2, 3, 5].map((q) => (
+              <button type="button" class="chip-opt" data-v={q} aria-pressed={q === 1 ? "true" : "false"}>
+                {q}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-px bg-gold/35 sm:grid-cols-4" aria-live="polite">
+      <div class="bg-navy p-3.5">
+        <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="1"></div>
+        <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">por mês nos 3 primeiros meses</div>
+      </div>
+      <div class="bg-navy p-3.5">
+        <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="2"></div>
+        <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">por mês a partir do 4º mês</div>
+      </div>
+      <div class="bg-navy p-3.5">
+        <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="3"></div>
+        <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">nos 3 primeiros meses (com diagnóstico)</div>
+      </div>
+      <div class="bg-navy p-3.5">
+        <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="4"></div>
+        <div class="mt-1 text-[13px] leading-snug text-on-navy-muted" data-o="4k">no total</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">Tabela rápida (1 aluno, com diagnóstico)</h2>
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse text-[15px]">
+      <thead>
+        <tr class="border-b border-gold text-left text-[13px] text-ink">
+          <th class="py-2 pr-2 font-semibold">Plano</th>
+          <th class="px-2 py-2 text-right font-semibold">3 meses</th>
+          <th class="px-2 py-2 text-right font-semibold">6 meses</th>
+          <th class="py-2 pl-2 text-right font-semibold">12 meses</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          PLANOS.map((p) => (
+            <tr class="border-b border-line">
+              <td class="py-2.5 pr-2">{p.curto}</td>
+              {[3, 6, 12].map((m) => (
+                <td class="num px-2 py-2.5 text-right">{brl(comissaoTotal(comIndicacao(p.id), m, diag))}</td>
+              ))}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">As regras</h2>
+  <ul class="border-t border-line text-[15px]">
+    {
+      regras.map(([t, d]) => (
+        <li class="border-b border-line py-3">
+          <b class="block text-ink">{t}</b>
+          {d}
+        </li>
+      ))
+    }
+  </ul>
+
+  <BarraIndicacao slot="fixo" />
+</Secoes>
+
+<script>
+  import { brl } from "@/lib/utils";
+
+  type Dados = {
+    planos: { id: string; ind: number }[];
+    diag: number;
+    comissao: { inicial: number; depois: number; mesesIniciais: number };
+  };
+
+  const calc = document.getElementById("calc");
+  if (calc?.dataset.calc) {
+    const d = JSON.parse(calc.dataset.calc) as Dados;
+    const c = d.comissao;
+    const st = { plano: d.planos[0]?.id ?? "A", meses: 6, qtd: 1 };
+    const set = (k: string, t: string) => {
+      const el = calc.querySelector<HTMLElement>(`[data-o="${k}"]`);
+      if (el) el.textContent = t;
+    };
+
+    const conta = () => {
+      const p = d.planos.find((x) => x.id === st.plano)?.ind ?? 0;
+      const ini = Math.min(st.meses, c.mesesIniciais);
+      const dep = Math.max(st.meses - c.mesesIniciais, 0);
+      const diag = d.diag * c.inicial;
+      set("1", brl(p * c.inicial * st.qtd));
+      set("2", dep ? brl(p * c.depois * st.qtd) : "—");
+      set("3", brl((p * c.inicial * ini + diag) * st.qtd));
+      set("4", brl((p * c.inicial * ini + p * c.depois * dep + diag) * st.qtd));
+      set("4k", `no total, em ${st.meses} meses${st.qtd > 1 ? `, com ${st.qtd} alunos` : ""}`);
+    };
+
+    calc.querySelectorAll<HTMLElement>("[data-grupo]").forEach((g) => {
+      const chave = g.dataset.grupo as "plano" | "meses" | "qtd";
+      g.querySelectorAll<HTMLButtonElement>("button").forEach((b) =>
+        b.addEventListener("click", () => {
+          g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+          const v = b.dataset.v ?? "";
+          if (chave === "plano") st.plano = v;
+          else st[chave] = Number(v);
+          conta();
+        }),
+      );
+    });
+    conta();
+  }
+</script>

@@ -1,0 +1,10 @@
+---
+import { withBase } from "@/lib/utils";
+---
+
+<div class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-gold/60 bg-navy p-3 lg:hidden">
+  <a class="btn-linha flex-1 text-on-navy" href={withBase("indicacao/ganhos/")}>Quanto ganho</a>
+  <a class="btn-linha flex-1 bg-gold text-navy hover:bg-gold-soft" href={withBase("indicacao/como-indicar/#mensagem")}
+    >Mensagem pronta</a
+  >
+</div>

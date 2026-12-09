@@ -1,0 +1,100 @@
+---
+import Secoes from "@/layouts/Secoes.astro";
+import Titulo from "@/components/Titulo.astro";
+import BarraIndicacao from "@/components/BarraIndicacao.astro";
+import { site, economiaIndicacao } from "@/data/schema";
+import { wa, withBase, brl } from "@/lib/utils";
+
+const { precos, contato } = site;
+const waContato = wa(
+  "Oi, Pablo! Tenho uma indicação:\nNome: \nWhatsApp: \nObjetivo (qual prova): \nQuem paga: ",
+  contato.whatsapp,
+);
+const propostaPath = withBase("proposta/");
+const economia = brl(economiaIndicacao("A"));
+const passos = [
+  "Você manda a proposta para quem tem perfil, com a mensagem pronta abaixo.",
+  "A pessoa me chama no WhatsApp dizendo “vim por indicação de [seu nome]”. Isso registra a indicação no seu nome.",
+  "Eu faço uma conversa curta para entender o caso e fechar.",
+  "Fechou: contrato com a condição de indicação escrita e primeiro mês pago.",
+  `Você recebe em até ${precos.prazoPixDias} dias depois de cada pagamento do aluno.`,
+];
+---
+
+<Secoes
+  titulo="Como indicar · Programa de indicação"
+  descricao="Passo a passo e mensagem pronta para mandar a proposta."
+  grupo="indicacao"
+  atual="como-indicar"
+>
+  <Titulo n="04" titulo="Como indicar" />
+  <ol class="mt-6">
+    {
+      passos.map((t, i) => (
+        <li class="relative border-t border-line py-3.5 pl-12">
+          <span class="num absolute top-3 left-0 grid h-8 w-8 place-items-center rounded-full border border-gold text-ink">
+            {i + 1}
+          </span>
+          {t}
+        </li>
+      ))
+    }
+  </ol>
+
+  <div id="mensagem" data-proposta={propostaPath} data-economia={economia} class="mt-5 scroll-mt-32 bg-navy p-5 text-on-navy">
+    <div class="eyebrow">Mensagem pronta para mandar</div>
+    <p class="mt-3 border-l-2 border-gold pl-3.5 text-[15px] whitespace-pre-line text-[#f4efe4]" id="msg-texto"></p>
+    <div class="mt-4 grid gap-2.5 sm:grid-cols-2">
+      <a class="btn-linha bg-gold text-navy hover:bg-gold-soft" id="msg-wa" href="#">Mandar pelo WhatsApp</a>
+      <button type="button" class="btn-linha text-on-navy" id="msg-copiar">Copiar mensagem</button>
+    </div>
+  </div>
+
+  <div class="cartao mt-4">
+    <h2 class="font-sans text-base font-semibold text-ink">Prefere me passar o contato?</h2>
+    <p class="mb-3 text-[15px]">
+      Também vale. Me manda no WhatsApp: nome, WhatsApp, objetivo (qual prova) e quem paga, se for um responsável. A
+      indicação fica no seu nome a partir desse dia.
+    </p>
+    <a class="btn-linha" href={waContato}>Mandar o contato no WhatsApp</a>
+  </div>
+
+  <div class="cartao mt-4">
+    <h2 class="font-sans text-base font-semibold text-ink">Indicação que mais fecha</h2>
+    <ul class="mt-2 list-disc pl-5 text-[15px]">
+      <li>Tem uma prova ou objetivo com data (vestibular, concurso)</li>
+      <li>Quer acompanhamento, não só aula de conteúdo</li>
+      <li>A família quer acompanhar se está funcionando</li>
+      <li>Quem paga já sabe que é um acompanhamento mensal</li>
+    </ul>
+  </div>
+
+  <BarraIndicacao slot="fixo" />
+</Secoes>
+
+<script>
+  import { wa } from "@/lib/utils";
+
+  // Mensagem pronta com o link absoluto da proposta (funciona no site oficial e nos previews).
+  const caixaMsg = document.getElementById("mensagem");
+  const link = new URL(caixaMsg?.dataset.proposta ?? "../../proposta/", window.location.href).href;
+  const economia = caixaMsg?.dataset.economia ?? "";
+  const texto =
+    "Oi! Um amigo meu, o Pablo (Engenharia no ITA, professor no IMPA), faz mentoria de estudos para vestibular e provas difíceis, com acompanhamento por dados toda semana. " +
+    `Dá uma olhada na proposta dele: ${link}\n\n` +
+    `Se fizer sentido, chama ele no WhatsApp e fala que veio por indicação minha: você economiza ${economia} ou mais nos 3 primeiros meses.`;
+  const caixa = document.getElementById("msg-texto");
+  if (caixa) caixa.textContent = texto;
+  const aWa = document.getElementById("msg-wa") as HTMLAnchorElement | null;
+  if (aWa) aWa.href = wa(texto);
+  const bCopiar = document.getElementById("msg-copiar");
+  bCopiar?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(texto);
+      bCopiar.textContent = "Copiado ✓";
+    } catch {
+      bCopiar.textContent = "Selecione e copie o texto acima";
+    }
+    setTimeout(() => (bCopiar.textContent = "Copiar mensagem"), 2500);
+  });
+</script>

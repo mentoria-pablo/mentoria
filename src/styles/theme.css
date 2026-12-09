@@ -64,6 +64,11 @@
   --font-num: Georgia, "Iowan Old Style", serif;
 }
 
+/* Troca de aba com transição suave entre páginas (navegadores que suportam). Sem blocos surgindo ao rolar. */
+@view-transition {
+  navigation: auto;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

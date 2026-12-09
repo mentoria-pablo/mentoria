@@ -1,0 +1,92 @@
+---
+import Secoes from "@/layouts/Secoes.astro";
+import Titulo from "@/components/Titulo.astro";
+import Quem from "@/components/Quem.astro";
+import Cases from "@/components/Cases.astro";
+import ResumoSemana from "@/components/ResumoSemana.astro";
+import BarraIndicacao from "@/components/BarraIndicacao.astro";
+import { site, PLANOS, cheio, comIndicacao } from "@/data/schema";
+import { brl, withBase } from "@/lib/utils";
+
+const { precos } = site;
+---
+
+<Secoes
+  titulo="O que você indica · Programa de indicação"
+  descricao="A mentoria de estudos do Pablo: o produto, quem acompanha, resultados e preços."
+  grupo="indicacao"
+  atual="produto"
+>
+  <Titulo
+    n="02"
+    titulo="O que você está indicando"
+    sub="Uma mentoria individual de estudos, guiada por dados, para quem vai encarar uma prova difícil: ITA, IME, USP, Insper, medicina ou concursos."
+  />
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+    <div>
+      <p class="mb-3">
+        Não é aula nem cursinho. É acompanhamento: eu entendo onde a pessoa está, monto um plano até a prova e acompanho
+        toda semana até ela conseguir estudar sozinha com segurança.
+      </p>
+      <p class="mb-3">
+        Começa com um <b class="text-ink">diagnóstico completo</b>. Depois vêm os
+        <b class="text-ink">encontros semanais de 50 minutos</b>, um diário rápido do aluno e um
+        <b class="text-ink">painel com os números dele toda semana</b>, que a família também pode acompanhar. Na opção
+        B, ainda tem acesso direto a mim no WhatsApp, resposta em até 24h.
+      </p>
+      <p>
+        <b class="text-ink">Por que vende:</b> quem paga vê, toda semana, se está funcionando. Isso nenhum cursinho grande
+        entrega no 1 a 1.
+      </p>
+    </div>
+    <figure>
+      <ResumoSemana />
+      <figcaption class="mt-2 text-xs text-muted-ink">Resumo semanal que o aluno recebe (dados fictícios).</figcaption>
+    </figure>
+  </div>
+
+  <h2 class="mt-10 mb-3 text-2xl text-ink">Quanto custa</h2>
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse text-[15px]">
+      <thead>
+        <tr class="border-b border-gold text-left text-[13px] text-ink">
+          <th class="py-2 pr-2 font-semibold">Opção</th>
+          <th class="px-2 py-2 text-right font-semibold">Preço cheio</th>
+          <th class="py-2 pl-2 text-right font-semibold">Com indicação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          PLANOS.map((p) => (
+            <tr class="border-b border-line">
+              <td class="py-2.5 pr-2">{p.curto} (por mês)</td>
+              <td class="num px-2 py-2.5 text-right text-muted-ink">
+                <s>{brl(cheio(p.id))}</s>
+              </td>
+              <td class="num py-2.5 pl-2 text-right text-ink">{brl(comIndicacao(p.id))}</td>
+            </tr>
+          ))
+        }
+        <tr class="border-b border-line">
+          <td class="py-2.5 pr-2">Diagnóstico (uma vez)</td>
+          <td class="num px-2 py-2.5 text-right text-muted-ink"><s>{brl(precos.diagnostico.cheio)}</s></td>
+          <td class="num py-2.5 pl-2 text-right text-ink">{brl(precos.diagnostico.indicacao)}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-sm text-muted-ink">
+    A partir do 4º mês, o aluno pode passar para o Plano Dúvidas ({brl(precos.duvidas)}/mês). Também dou aulas
+    particulares de matemática e de música ({brl(precos.aulas)}/mês); indicação dessas também conta.
+  </p>
+  <a class="btn-linha mt-4" href={withBase("proposta/")}>Abrir a proposta completa</a>
+
+  <h2 class="mt-10 mb-4 text-2xl text-ink">Quem acompanha</h2>
+  <Quem completo={false} />
+
+  <h2 class="mt-10 mb-4 text-2xl text-ink">Resultados</h2>
+  <Cases curto />
+
+  <BarraIndicacao slot="fixo" />
+</Secoes>

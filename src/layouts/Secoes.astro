@@ -1,0 +1,141 @@
+---
+import Base from "@/layouts/Base.astro";
+import Rodape from "@/components/Rodape.astro";
+import { ABAS, TITULO_GRUPO, type Grupo } from "@/lib/abas";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  grupo: Grupo;
+  /** slug da aba atual ("" = resumo) */
+  atual: string;
+}
+const { titulo, descricao, grupo, atual } = Astro.props;
+const abas = ABAS[grupo];
+const i = abas.findIndex((a) => a.slug === atual);
+const ant = i > 0 ? abas[i - 1] : undefined;
+const prox = i < abas.length - 1 ? abas[i + 1] : undefined;
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <!-- Celular: barra de abas fixa logo abaixo do topo. -->
+  <nav
+    id="abas-bar"
+    aria-label={TITULO_GRUPO[grupo]}
+    class="sticky top-14 z-30 flex gap-1 overflow-x-auto border-b border-line bg-paper/95 px-3 backdrop-blur [scrollbar-width:none] lg:hidden"
+  >
+    {
+      abas.map((a, k) => (
+        <a
+          href={a.href}
+          aria-current={k === i ? "page" : undefined}
+          class:list={[
+            "flex min-h-12 shrink-0 items-center border-b-2 px-3 text-sm whitespace-nowrap no-underline",
+            k === i ? "border-gold font-semibold text-ink" : "border-transparent text-muted-ink",
+          ]}
+        >
+          {a.texto}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="wrap grid gap-x-12 lg:grid-cols-[210px_minmax(0,1fr)]">
+    <!-- Computador: navegação lateral. -->
+    <nav aria-label={TITULO_GRUPO[grupo]} class="hidden lg:block">
+      <div class="sticky top-20 pt-12">
+        <div class="eyebrow mb-3">{TITULO_GRUPO[grupo]}</div>
+        <ol class="border-l border-line">
+          {
+            abas.map((a, k) => (
+              <li>
+                <a
+                  href={a.href}
+                  aria-current={k === i ? "page" : undefined}
+                  class:list={[
+                    "-ml-px flex min-h-11 items-center gap-3 border-l-2 py-2 pl-4 text-[15px] no-underline",
+                    k === i ? "border-gold font-semibold text-ink" : "border-transparent text-muted-ink hover:text-ink",
+                  ]}
+                >
+                  <span class="num text-sm text-gold">{String(k + 1).padStart(2, "0")}</span>
+                  {a.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </nav>
+
+    <main id="pagina" class="min-w-0 pb-6" data-swipe data-prev={ant?.href} data-next={prox?.href}>
+      <slot />
+
+      <nav aria-label="Próxima seção" class="mt-12 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
+        {
+          ant ? (
+            <a href={ant.href} class="cartao no-underline hover:border-gold">
+              <span class="text-xs tracking-[0.14em] text-muted-ink uppercase">← Anterior</span>
+              <span class="mt-1 block font-display text-xl text-ink">{ant.texto}</span>
+            </a>
+          ) : (
+            <span class="hidden sm:block" />
+          )
+        }
+        {
+          prox && (
+            <a href={prox.href} class="cartao text-right no-underline hover:border-gold">
+              <span class="text-xs tracking-[0.14em] text-muted-ink uppercase">Próxima →</span>
+              <span class="mt-1 block font-display text-xl text-ink">{prox.texto}</span>
+            </a>
+          )
+        }
+      </nav>
+      <p class="mt-3 text-center text-xs text-muted-ink lg:hidden">Arraste para o lado para trocar de aba</p>
+    </main>
+  </div>
+
+  <Rodape />
+  <slot name="fixo" slot="fixo" />
+</Base>
+
+<script>
+  // Aba atual visível na barra do celular.
+  const bar = document.getElementById("abas-bar");
+  const cur = bar?.querySelector<HTMLElement>("[aria-current]");
+  if (bar && cur) bar.scrollLeft = cur.offsetLeft - (bar.clientWidth - cur.clientWidth) / 2;
+
+  // Swipe lateral entre abas (ignora carrosséis e controles).
+  const m = document.getElementById("pagina");
+  if (m) {
+    let x0 = 0;
+    let y0 = 0;
+    let t0 = 0;
+    let vale = true;
+    m.addEventListener(
+      "touchstart",
+      (e) => {
+        const t = e.touches[0];
+        if (!t) return;
+        x0 = t.clientX;
+        y0 = t.clientY;
+        t0 = Date.now();
+        vale = !(e.target as HTMLElement).closest("[data-noswipe], input, textarea, table, .overflow-x-auto");
+      },
+      { passive: true },
+    );
+    m.addEventListener(
+      "touchend",
+      (e) => {
+        const t = e.changedTouches[0];
+        if (!vale || !t) return;
+        const dx = t.clientX - x0;
+        const dy = t.clientY - y0;
+        if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - t0 < 800) {
+          const href = dx < 0 ? m.dataset.next : m.dataset.prev;
+          if (href) window.location.href = href;
+        }
+      },
+      { passive: true },
+    );
+  }
+</script>

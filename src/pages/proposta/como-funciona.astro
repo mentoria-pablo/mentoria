@@ -1,0 +1,81 @@
+---
+import Secoes from "@/layouts/Secoes.astro";
+import Titulo from "@/components/Titulo.astro";
+import BarraProposta from "@/components/BarraProposta.astro";
+import { site } from "@/data/schema";
+import { brl } from "@/lib/utils";
+
+const { precos } = site;
+const semana = [
+  ["Segunda", "Painel e resumo da semana atualizados. Você sabe o foco antes de começar."],
+  ["Todo dia", "Check-in de 1 minuto no seu grupo: o que fez, o que travou, o que vem amanhã."],
+  ["Dia do encontro", "50 minutos comigo: o que você traz da semana + o que eu preparo para você."],
+  ["Fim de semana", "Simulado ou lista, conforme o ciclo. O resultado entra no painel."],
+];
+---
+
+<Secoes
+  titulo="Como funciona · Proposta de mentoria"
+  descricao="Diagnóstico, encontros semanais e acompanhamento por dados até a prova."
+  grupo="proposta"
+  atual="como-funciona"
+>
+  <Titulo n="02" titulo="Como funciona" sub="Não é aula nem cursinho. É acompanhamento: plano, execução e ajuste toda semana." />
+
+  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">1. Diagnóstico completo</h2>
+  <p>
+    No começo, a gente faz um raio-x de onde você está: estudos, provas e simulados, rotina e o lado emocional da
+    preparação. Com isso, eu te entrego por escrito um plano macro até a prova, com meta por quinzena em cada matéria.
+  </p>
+
+  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">2. Encontros semanais de 50 minutos</h2>
+  <div class="my-4 grid gap-3 sm:grid-cols-2 sm:gap-6">
+    <div class="border-t border-gold pt-3">
+      <h3 class="font-sans text-base font-semibold text-ink">O que você traz</h3>
+      <p class="text-[15px]">
+        A sua semana: o que funcionou, onde travou e o que está acontecendo. Eu leio seu diário antes, então a gente já
+        começa no ponto certo.
+      </p>
+    </div>
+    <div class="border-t border-gold pt-3">
+      <h3 class="font-sans text-base font-semibold text-ink">O que eu trago</h3>
+      <p class="text-[15px]">
+        Algo preparado a partir dos seus dados: uma ferramenta nova, uma estratégia para testar ou um ajuste no plano.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="mt-8 mb-3 font-sans text-base font-semibold text-ink">3. Uma semana na mentoria</h2>
+  <ol class="border-l border-gold">
+    {
+      semana.map(([q, o]) => (
+        <li class="relative pb-4 pl-5">
+          <span class="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rounded-full bg-gold" />
+          <b class="block text-ink">{q}</b>
+          <span class="text-[15px]">{o}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="my-6 border-l-2 border-gold pl-4 font-display text-[22px] leading-snug text-ink">
+    O objetivo é você chegar na prova estudando sozinho com segurança, sabendo exatamente o que fazer em cada etapa.
+  </p>
+
+  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">Opção B · acesso direto a mim no WhatsApp</h2>
+  <p>
+    Tudo da opção A, mais suporte entre os encontros:
+    <b class="text-ink">dúvidas respondidas em até 24h, todos os dias, inclusive fim de semana.</b> Travou numa questão,
+    ficou inseguro com o plano ou teve um simulado ruim? Não precisa esperar o próximo encontro.
+  </p>
+
+  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">Quando você ficar independente</h2>
+  <p>
+    A mentoria dá certo quando você precisa cada vez menos dela. A partir do 4º mês, se o encontro semanal já não fizer
+    falta, você pode passar para o <b class="text-ink">Plano Dúvidas ({brl(precos.duvidas)}/mês)</b>: WhatsApp com
+    resposta em até 24h e um encontro mensal para revisar o plano. Precisou de uma explicação longa? Encontro avulso por
+    {brl(precos.avulso)}. Ou encerrar, sem multa, com aviso de 30 dias.
+  </p>
+
+  <BarraProposta slot="fixo" />
+</Secoes>

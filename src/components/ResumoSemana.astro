@@ -1,0 +1,29 @@
+---
+// "Print" do resumo semanal que o aluno (e a família) recebe. Dados fictícios.
+const { class: cls } = Astro.props as { class?: string };
+---
+
+<div class:list={["border border-line bg-paper text-[13px]", cls]}>
+  <div class="flex items-center justify-between border-b border-line px-3 py-2">
+    <b class="text-ink">Semana 12</b><span class="text-muted-ink">seg · 8h</span>
+  </div>
+  <div class="grid grid-cols-3 border-b border-line text-center">
+    <div class="px-2 py-2.5">
+      <div class="num text-xl leading-none text-ink">9/12</div>
+      <div class="mt-1 text-[11px] text-muted-ink">aulas feitas</div>
+    </div>
+    <div class="border-x border-line px-2 py-2.5">
+      <div class="num text-xl leading-none text-ink">64%</div>
+      <div class="mt-1 text-[11px] text-[#3f6b4e] dark:text-[#8fc79f]">simulado ▲ 6</div>
+    </div>
+    <div class="px-2 py-2.5">
+      <div class="num text-xl leading-none text-ink">31h</div>
+      <div class="mt-1 text-[11px] text-muted-ink">de estudo</div>
+    </div>
+  </div>
+  <ul class="grid gap-1.5 px-3 py-2.5">
+    <li><span class="text-[#3f6b4e] dark:text-[#8fc79f]">✓</span> Física: Dinâmica fechada</li>
+    <li><span class="text-[#9b6a1f] dark:text-[#e0b66a]">!</span> Química: 2 aulas atrasadas</li>
+    <li><span class="text-gold-ink">→</span> Foco da semana: Energia + 1 simulado</li>
+  </ul>
+</div>
