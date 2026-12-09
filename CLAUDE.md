@@ -1,15 +1,16 @@
 # Mentoria: regras do projeto
 
-Site estático com duas áreas para mandar por link (no lugar de documentos soltos). Cada área é um conjunto de
-abas, e **cada aba é uma página própria** (padrão do site da Kithara: "ou é lateral, ou não é"; nada de âncora que
-rola a página). Abas definidas em `src/lib/abas.ts`, layout em `src/layouts/Secoes.astro`.
+Site estático com duas páginas para mandar por link (no lugar de documentos soltos), cada uma um **scroll só**
+dividido em seções. Seções definidas em `src/lib/abas.ts`, layout em `src/layouts/Secoes.astro`, conteúdo de cada
+seção em `src/components/proposta/` e `src/components/indicacao/`.
 
-- `/proposta/` (resumo e preços), `/proposta/como-funciona/`, `/proposta/o-que-voce-recebe/`, `/proposta/quem/`,
-  `/proposta/condicoes/`: proposta comercial para o lead.
-- `/indicacao/` (resumo), `/indicacao/produto/`, `/indicacao/ganhos/` (calculadora), `/indicacao/como-indicar/`
-  (mensagem pronta), `/indicacao/duvidas/`: área do indicador (BDR).
-- Navegação: lateral no computador; no celular, barra de abas no topo + swipe para os lados + anterior/próxima no
-  fim. Sem animação de blocos surgindo ao rolar. Troca de página com view transition (CSS).
+- `/proposta/`: resumo e preços, como funciona, o que você recebe, quem e resultados, condições (para o lead).
+- `/indicacao/`: resumo, o que você indica, como você ganha (calculadora), como indicar (mensagem pronta), dúvidas
+  (para o indicador/BDR).
+- Capa de toda página com a foto do Pablo (`Capa.astro`): passa confiança.
+- Navegação acompanha o scroll (09/12/2026, pedido do Pablo: abas como páginas separadas travavam a UX): lateral
+  fixa no computador e barra de seções no topo no celular, marcando a seção que está na tela; clicar leva até ela.
+  Sem animação de blocos surgindo ao rolar.
 - Posicionamento: mentoria **guiada por dados** — toda semana o aluno e a família veem onde ele está. Os "prints" do
   produto são exemplos interativos com dados fictícios (`Ferramentas.astro`, `ResumoSemana.astro`).
 

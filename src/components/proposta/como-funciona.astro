@@ -1,7 +1,5 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
 import Titulo from "@/components/Titulo.astro";
-import BarraProposta from "@/components/BarraProposta.astro";
 import { site } from "@/data/schema";
 import { brl } from "@/lib/utils";
 
@@ -14,12 +12,6 @@ const semana = [
 ];
 ---
 
-<Secoes
-  titulo="Como funciona · Proposta de mentoria"
-  descricao="Diagnóstico, encontros semanais e acompanhamento por dados até a prova."
-  grupo="proposta"
-  atual="como-funciona"
->
   <Titulo n="02" titulo="Como funciona" sub="Não é aula nem cursinho. É acompanhamento: plano, execução e ajuste toda semana." />
 
   <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">1. Diagnóstico completo</h2>
@@ -76,6 +68,3 @@ const semana = [
     resposta em até 24h e um encontro mensal para revisar o plano. Precisou de uma explicação longa? Encontro avulso por
     {brl(precos.avulso)}. Ou encerrar, sem multa, com aviso de 30 dias.
   </p>
-
-  <BarraProposta slot="fixo" />
-</Secoes>

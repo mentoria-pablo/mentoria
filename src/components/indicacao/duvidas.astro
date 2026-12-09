@@ -1,7 +1,5 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
 import Titulo from "@/components/Titulo.astro";
-import BarraIndicacao from "@/components/BarraIndicacao.astro";
 import { site, pct } from "@/data/schema";
 
 const { precos, contato } = site;
@@ -27,7 +25,6 @@ const duvidas = [
 ];
 ---
 
-<Secoes titulo="Dúvidas · Programa de indicação" descricao="Perguntas frequentes do programa de indicação." grupo="indicacao" atual="duvidas">
   <Titulo n="05" titulo="Dúvidas" />
   <div class="mt-6">
     {
@@ -45,6 +42,3 @@ const duvidas = [
       </p>
     </details>
   </div>
-
-  <BarraIndicacao slot="fixo" />
-</Secoes>

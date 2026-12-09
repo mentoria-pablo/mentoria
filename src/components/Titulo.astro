@@ -11,7 +11,7 @@ const { n, titulo, sub } = Astro.props;
 <header class="pt-9 lg:pt-12">
   <div class="mb-3 flex items-baseline gap-3.5">
     <span class="sec-n">{n}</span>
-    <h1 class="text-[length:clamp(30px,7.5vw,42px)] leading-tight text-ink">{titulo}</h1>
+    <h2 class="text-[length:clamp(30px,7.5vw,42px)] leading-tight text-ink">{titulo}</h2>
   </div>
   {sub && <p class="max-w-[60ch] text-lg">{sub}</p>}
 </header>

@@ -1,17 +1,9 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
 import Titulo from "@/components/Titulo.astro";
 import Quem from "@/components/Quem.astro";
 import Cases from "@/components/Cases.astro";
-import BarraProposta from "@/components/BarraProposta.astro";
 ---
 
-<Secoes
-  titulo="Quem e resultados · Proposta de mentoria"
-  descricao="Quem vai te acompanhar e alunos que já passaram pela mentoria."
-  grupo="proposta"
-  atual="quem"
->
   <Titulo n="04" titulo="Quem vai te acompanhar" />
   <div class="mt-6"><Quem /></div>
 
@@ -21,6 +13,3 @@ import BarraProposta from "@/components/BarraProposta.astro";
     plano em volta dela.
   </p>
   <Cases />
-
-  <BarraProposta slot="fixo" />
-</Secoes>

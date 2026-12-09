@@ -1,0 +1,48 @@
+---
+import Precos from "@/components/Precos.astro";
+import ResumoSemana from "@/components/ResumoSemana.astro";
+import { site } from "@/data/schema";
+import { wa, withBase } from "@/lib/utils";
+
+const waConversa = wa("Oi Pablo, vi a proposta de mentoria e quero conversar.", site.contato.whatsapp);
+const pilares = [
+  ["Diagnóstico completo", "Um raio-x de estudos, simulados, rotina e lado emocional. Daí sai o plano por escrito até a prova."],
+  ["Encontro semanal 1 a 1", "50 minutos comigo toda semana. Não é aula: é ajustar o plano ao que aconteceu na sua semana."],
+  ["Seus dados, toda semana", "Painel com o que você fez, como foi nos simulados e o foco da próxima semana. Para você e sua família."],
+];
+---
+
+
+  <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+    <ul class="grid gap-3">
+      {
+        pilares.map(([t, d], k) => (
+          <li class="grid grid-cols-[36px_1fr] gap-3 border-t border-gold pt-3">
+            <span class="num text-2xl leading-none text-gold">{k + 1}</span>
+            <div>
+              <b class="block text-ink">{t}</b>
+              <span class="text-[15px]">{d}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <figure>
+      <ResumoSemana />
+      <figcaption class="mt-2 text-xs text-muted-ink">
+        Exemplo do resumo que chega toda segunda (dados fictícios).
+        <a class="text-gold-ink" href={"#o-que-voce-recebe"}>Ver tudo o que você recebe →</a>
+      </figcaption>
+    </figure>
+  </div>
+
+  <h2 class="mt-12 mb-4 text-[length:clamp(26px,6.5vw,34px)] text-ink">Investimento</h2>
+  <Precos />
+
+  <div class="cartao mt-6">
+    <p class="mb-3">
+      Abro poucos alunos por vez para acompanhar cada um de perto. Me fala qual opção faz mais sentido e já marcamos o
+      diagnóstico.
+    </p>
+    <a class="btn-claro w-full sm:w-auto" href={waConversa}>Falar no WhatsApp ↗</a>
+  </div>

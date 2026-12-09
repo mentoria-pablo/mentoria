@@ -1,22 +1,14 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
 import Titulo from "@/components/Titulo.astro";
 import Quem from "@/components/Quem.astro";
 import Cases from "@/components/Cases.astro";
 import ResumoSemana from "@/components/ResumoSemana.astro";
-import BarraIndicacao from "@/components/BarraIndicacao.astro";
 import { site, PLANOS, cheio, comIndicacao } from "@/data/schema";
 import { brl, withBase } from "@/lib/utils";
 
 const { precos } = site;
 ---
 
-<Secoes
-  titulo="O que você indica · Programa de indicação"
-  descricao="A mentoria de estudos do Pablo: o produto, quem acompanha, resultados e preços."
-  grupo="indicacao"
-  atual="produto"
->
   <Titulo
     n="02"
     titulo="O que você está indicando"
@@ -87,6 +79,3 @@ const { precos } = site;
 
   <h2 class="mt-10 mb-4 text-2xl text-ink">Resultados</h2>
   <Cases curto />
-
-  <BarraIndicacao slot="fixo" />
-</Secoes>

@@ -1,30 +1,25 @@
-import { withBase } from "@/lib/utils";
-
 /**
- * Cada aba é uma página própria (padrão do site da Kithara: "ou é lateral, ou não é").
- * No computador vira a navegação lateral; no celular, a barra de abas no topo + swipe para os lados.
+ * Seções de cada área. A página é um scroll só; a navegação (lateral no computador, barra no topo no celular)
+ * acompanha a seção em que a pessoa está e leva até ela ao clicar.
  */
-export type Aba = { slug: string; texto: string; href: string };
-
-const monta = (pasta: string, abas: [string, string][]): Aba[] =>
-  abas.map(([slug, texto]) => ({ slug, texto, href: withBase(`${pasta}/${slug ? `${slug}/` : ""}`) }));
+export type Aba = { id: string; texto: string };
 
 export const ABAS = {
-  proposta: monta("proposta", [
-    ["", "Resumo e preços"],
-    ["como-funciona", "Como funciona"],
-    ["o-que-voce-recebe", "O que você recebe"],
-    ["quem", "Quem e resultados"],
-    ["condicoes", "Condições"],
-  ]),
-  indicacao: monta("indicacao", [
-    ["", "Resumo"],
-    ["produto", "O que você indica"],
-    ["ganhos", "Como você ganha"],
-    ["como-indicar", "Como indicar"],
-    ["duvidas", "Dúvidas"],
-  ]),
-} as const;
+  proposta: [
+    { id: "resumo", texto: "Resumo e preços" },
+    { id: "como-funciona", texto: "Como funciona" },
+    { id: "o-que-voce-recebe", texto: "O que você recebe" },
+    { id: "quem", texto: "Quem e resultados" },
+    { id: "condicoes", texto: "Condições" },
+  ],
+  indicacao: [
+    { id: "resumo", texto: "Resumo" },
+    { id: "produto", texto: "O que você indica" },
+    { id: "ganhos", texto: "Como você ganha" },
+    { id: "como-indicar", texto: "Como indicar" },
+    { id: "duvidas", texto: "Dúvidas" },
+  ],
+} satisfies Record<string, Aba[]>;
 
 export const TITULO_GRUPO = { proposta: "Proposta de mentoria", indicacao: "Programa de indicação" } as const;
 export type Grupo = keyof typeof ABAS;

@@ -1,7 +1,5 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
 import Titulo from "@/components/Titulo.astro";
-import BarraIndicacao from "@/components/BarraIndicacao.astro";
 import { site, PLANOS, cheio, comIndicacao, comissaoTotal, pct } from "@/data/schema";
 import { brl } from "@/lib/utils";
 
@@ -31,12 +29,6 @@ const regras = [
 ];
 ---
 
-<Secoes
-  titulo="Como você ganha · Programa de indicação"
-  descricao="Comissão de 10% nos 3 primeiros meses e 5% depois, com calculadora."
-  grupo="indicacao"
-  atual="ganhos"
->
   <Titulo
     n="03"
     titulo="Como você ganha"
@@ -140,9 +132,6 @@ const regras = [
       ))
     }
   </ul>
-
-  <BarraIndicacao slot="fixo" />
-</Secoes>
 
 <script>
   import { brl } from "@/lib/utils";

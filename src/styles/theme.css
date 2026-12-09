@@ -64,11 +64,6 @@
   --font-num: Georgia, "Iowan Old Style", serif;
 }
 
-/* Troca de aba com transição suave entre páginas (navegadores que suportam). Sem blocos surgindo ao rolar. */
-@view-transition {
-  navigation: auto;
-}
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -149,6 +144,22 @@
   }
   .seg button[aria-pressed="true"] {
     @apply border-gold font-semibold text-ink;
+  }
+  /* Navegação por seções: barra do celular e lateral do computador. */
+  .aba-topo {
+    @apply flex min-h-12 shrink-0 items-center border-b-2 border-transparent px-3 text-sm whitespace-nowrap text-muted-ink no-underline;
+  }
+  .aba-topo[aria-current="true"] {
+    @apply border-gold font-semibold text-ink;
+  }
+  .aba-lado {
+    @apply -ml-px flex min-h-11 items-center gap-3 border-l-2 border-transparent py-2 pl-4 text-[15px] text-muted-ink no-underline hover:text-ink;
+  }
+  .aba-lado[aria-current="true"] {
+    @apply border-gold font-semibold text-ink;
+  }
+  .secao {
+    @apply scroll-mt-28 lg:scroll-mt-16;
   }
   .chip-opt {
     @apply min-h-11 border border-line bg-card px-3 text-sm text-muted-ink;

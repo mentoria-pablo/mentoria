@@ -1,7 +1,5 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
 import Titulo from "@/components/Titulo.astro";
-import BarraProposta from "@/components/BarraProposta.astro";
 import { site } from "@/data/schema";
 import { brl, wa } from "@/lib/utils";
 
@@ -23,12 +21,6 @@ const itens = [
 ];
 ---
 
-<Secoes
-  titulo="Condições · Proposta de mentoria"
-  descricao="Pagamento, compromisso inicial, remarcação e como encerrar."
-  grupo="proposta"
-  atual="condicoes"
->
   <Titulo n="05" titulo="Condições" />
   <ul class="mt-6 border-t border-line text-[15px]">
     {
@@ -51,6 +43,3 @@ const itens = [
     </p>
     <a class="btn-linha mt-4 text-on-navy" href={waConversa}>Falar no WhatsApp ↗</a>
   </section>
-
-  <BarraProposta slot="fixo" />
-</Secoes>

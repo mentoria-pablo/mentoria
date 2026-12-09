@@ -1,7 +1,5 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
 import Titulo from "@/components/Titulo.astro";
-import BarraIndicacao from "@/components/BarraIndicacao.astro";
 import { site, economiaIndicacao } from "@/data/schema";
 import { wa, withBase, brl } from "@/lib/utils";
 
@@ -21,12 +19,6 @@ const passos = [
 ];
 ---
 
-<Secoes
-  titulo="Como indicar · Programa de indicação"
-  descricao="Passo a passo e mensagem pronta para mandar a proposta."
-  grupo="indicacao"
-  atual="como-indicar"
->
   <Titulo n="04" titulo="Como indicar" />
   <ol class="mt-6">
     {
@@ -68,9 +60,6 @@ const passos = [
       <li>Quem paga já sabe que é um acompanhamento mensal</li>
     </ul>
   </div>
-
-  <BarraIndicacao slot="fixo" />
-</Secoes>
 
 <script>
   import { wa } from "@/lib/utils";

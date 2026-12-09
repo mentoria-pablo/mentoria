@@ -1,28 +1,19 @@
 ---
 import Base from "@/layouts/Base.astro";
+import Capa from "@/components/Capa.astro";
 import Rodape from "@/components/Rodape.astro";
 import { withBase } from "@/lib/utils";
 ---
 
 <Base titulo="Mentoria de estudos · Pablo Carvalho" descricao="Proposta de mentoria e programa de indicação.">
-  <main class="relative min-h-[70vh] overflow-hidden bg-navy text-on-navy">
-    <div
-      class="pointer-events-none absolute -top-32 -right-36 h-[340px] w-[340px] rounded-full border border-gold/45"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="wrap relative py-14 lg:py-24">
-      <div class="eyebrow">Mentoria de estudos</div>
-      <h1 class="mt-3 text-[length:clamp(40px,10vw,64px)] leading-none text-[#f4efe4]">Pablo Carvalho</h1>
-      <div class="rule"></div>
-      <p class="max-w-[40ch] text-[17px] text-[#e4dccb]">
-        Engenharia da Computação no ITA · Professor de matemática no IMPA.
-      </p>
-      <div class="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
-        <a class="btn-linha bg-gold text-navy hover:bg-gold-soft" href={withBase("proposta/")}>Proposta de mentoria</a>
-        <a class="btn-linha text-on-navy" href={withBase("indicacao/")}>Para indicadores</a>
-      </div>
-    </div>
+  <Capa
+    eyebrow="Mentoria de estudos"
+    titulo="Mentoria de estudos guiada por dados"
+    texto="Acompanhamento individual até o dia da prova, com seus números toda semana."
+  />
+  <main class="wrap grid max-w-xl gap-3 py-10 sm:grid-cols-2">
+    <a class="btn-claro" href={withBase("proposta/")}>Proposta de mentoria</a>
+    <a class="btn-linha" href={withBase("indicacao/")}>Para indicadores</a>
   </main>
   <Rodape />
 </Base>
