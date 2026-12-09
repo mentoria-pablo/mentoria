@@ -1,0 +1,106 @@
+---
+import Base from "@/layouts/Base.astro";
+import Capa from "@/components/Capa.astro";
+import Rodape from "@/components/Rodape.astro";
+import { ABAS, TITULO_GRUPO, type Grupo } from "@/lib/abas";
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  grupo: Grupo;
+  capa: { eyebrow: string; titulo: string; texto: string };
+}
+const { titulo, descricao, grupo, capa } = Astro.props;
+const abas = ABAS[grupo];
+---
+
+<Base titulo={titulo} descricao={descricao}>
+  <Capa {...capa} />
+
+  <!-- Celular: barra de seções fixa logo abaixo do topo, acompanha o scroll. -->
+  <nav
+    id="abas-bar"
+    aria-label={TITULO_GRUPO[grupo]}
+    class="sticky top-14 z-30 flex gap-1 overflow-x-auto border-b border-line bg-paper/95 px-3 backdrop-blur [scrollbar-width:none] lg:hidden"
+  >
+    {
+      abas.map((a, k) => (
+        <a href={`#${a.id}`} data-aba={a.id} aria-current={k === 0 ? "true" : undefined} class="aba-topo">
+          {a.texto}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="wrap grid gap-x-12 lg:grid-cols-[210px_minmax(0,1fr)]">
+    <!-- Computador: navegação lateral fixa, acompanha o scroll. -->
+    <nav aria-label={TITULO_GRUPO[grupo]} class="hidden lg:block">
+      <div class="sticky top-20 pt-12">
+        <div class="eyebrow mb-3">{TITULO_GRUPO[grupo]}</div>
+        <ol class="border-l border-line">
+          {
+            abas.map((a, k) => (
+              <li>
+                <a href={`#${a.id}`} data-aba={a.id} aria-current={k === 0 ? "true" : undefined} class="aba-lado">
+                  <span class="num text-sm text-gold">{String(k + 1).padStart(2, "0")}</span>
+                  {a.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </nav>
+
+    <main class="min-w-0 pb-6">
+      <slot />
+    </main>
+  </div>
+
+  <Rodape />
+  <slot name="fixo" slot="fixo" />
+</Base>
+
+<script>
+  // Marca na navegação a seção que está na tela (lateral e barra do celular).
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-aba]")];
+  const secoes = [...document.querySelectorAll<HTMLElement>("[data-secao]")];
+  const bar = document.getElementById("abas-bar");
+  let atual = "";
+
+  function marca(id: string) {
+    if (id === atual) return;
+    atual = id;
+    links.forEach((l) => {
+      if (l.dataset.aba === id) l.setAttribute("aria-current", "true");
+      else l.removeAttribute("aria-current");
+    });
+    const cur = bar?.querySelector<HTMLElement>(`[data-aba="${id}"]`);
+    if (bar && cur) bar.scrollTo({ left: cur.offsetLeft - (bar.clientWidth - cur.clientWidth) / 2, behavior: "smooth" });
+  }
+
+  function atualiza() {
+    // A seção atual é a última cujo topo já passou de 40% da altura da tela.
+    const linha = window.innerHeight * 0.4;
+    let id = secoes[0]?.id ?? "";
+    for (const s of secoes) if (s.getBoundingClientRect().top <= linha) id = s.id;
+    // No fim da página, marca a última.
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) id = secoes.at(-1)?.id ?? id;
+    marca(id);
+  }
+
+  let pendente = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (pendente) return;
+      pendente = true;
+      requestAnimationFrame(() => {
+        pendente = false;
+        atualiza();
+      });
+    },
+    { passive: true },
+  );
+  atualiza();
+</script>

@@ -1,0 +1,45 @@
+---
+import Titulo from "@/components/Titulo.astro";
+import { site, pct } from "@/data/schema";
+
+const { precos, contato } = site;
+const c = precos.comissao;
+const duvidas = [
+  ["Preciso vender ou explicar preço?", "Não. Você manda a proposta e pronto. A conversa, o preço final e o contrato são comigo."],
+  [
+    "A pessoa precisa falar meu nome?",
+    "Sim, é o jeito mais simples: “vim por indicação de [seu nome]”. Se preferir, você mesmo me manda o contato. Vale o que chegar primeiro.",
+  ],
+  ["Sou obrigado a oferecer a condição especial?", "Não. Ela é sua para usar como quiser: oferecer para facilitar o fechamento ou não oferecer. A proposta que a pessoa vê mostra só o preço cheio."],
+  ["A comissão é sobre o preço cheio ou com a condição?", "Sobre o que o aluno de fato paga. Se você não oferecer a condição, ele paga o cheio e a sua comissão é maior."],
+  ["O diagnóstico conta?", `Conta: você recebe ${pct(c.inicial)} do diagnóstico também, no primeiro mês.`],
+  [
+    "Ganho se o aluno renovar?",
+    `Sim: ${pct(c.depois)} por mês a partir do ${c.mesesIniciais + 1}º mês, enquanto ele continuar, até a prova ou por até 12 meses.`,
+  ],
+  ["Posso indicar mais de uma pessoa?", "Pode e deve. Cada aluno conta separado."],
+  ["Como sei que o aluno pagou?", `Eu te aviso a cada pagamento e mando o Pix da comissão em até ${precos.prazoPixDias} dias.`],
+  [
+    "E se eu já conhecer a pessoa e o Pablo também?",
+    "Conta do mesmo jeito. Mesmo que eu já tenha falado com a pessoa antes, se ela fechar depois de chegar por você, a indicação é sua.",
+  ],
+];
+---
+
+  <Titulo n="05" titulo="Dúvidas" />
+  <div class="mt-6">
+    {
+      duvidas.map(([q, r]) => (
+        <details class="border-t border-line py-3">
+          <summary class="min-h-7 cursor-pointer font-medium text-ink">{q}</summary>
+          <p class="mt-2 text-[15px]">{r}</p>
+        </details>
+      ))
+    }
+    <details class="border-y border-line py-3" open>
+      <summary class="min-h-7 cursor-pointer font-medium text-ink">Ficou alguma dúvida?</summary>
+      <p class="mt-2 text-[15px]">
+        Me chama no WhatsApp: <a class="text-gold-ink" href={`https://wa.me/${contato.whatsapp}`}>{contato.whatsappTexto}</a>.
+      </p>
+    </details>
+  </div>

@@ -1,0 +1,30 @@
+---
+import Secoes from "@/layouts/Secoes.astro";
+import BarraIndicacao from "@/components/BarraIndicacao.astro";
+import Resumo from "@/components/indicacao/resumo.astro";
+import Produto from "@/components/indicacao/produto.astro";
+import Ganhos from "@/components/indicacao/ganhos.astro";
+import ComoIndicar from "@/components/indicacao/como-indicar.astro";
+import Duvidas from "@/components/indicacao/duvidas.astro";
+import { pct, site } from "@/data/schema";
+---
+
+<Secoes
+  titulo="Programa de indicação · Mentoria de estudos"
+  descricao="Indique um aluno para a mentoria do Pablo Carvalho: a pessoa paga menos e você ganha comissão todo mês."
+  grupo="indicacao"
+  capa={{
+    eyebrow: "Programa de indicação · Mentoria de estudos",
+    titulo: `Indique um aluno e ganhe ${pct(site.precos.comissao.inicial)} do que ele pagar`,
+    texto:
+      "Você só manda a proposta para quem tem perfil. Eu faço a conversa, fecho e acompanho o aluno. Você recebe todo mês enquanto ele estiver comigo.",
+  }}
+>
+  <section id="resumo" data-secao class="secao"><Resumo /></section>
+  <section id="produto" data-secao class="secao"><Produto /></section>
+  <section id="ganhos" data-secao class="secao"><Ganhos /></section>
+  <section id="como-indicar" data-secao class="secao"><ComoIndicar /></section>
+  <section id="duvidas" data-secao class="secao"><Duvidas /></section>
+
+  <BarraIndicacao slot="fixo" />
+</Secoes>

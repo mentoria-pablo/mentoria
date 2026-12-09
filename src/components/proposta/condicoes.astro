@@ -1,0 +1,44 @@
+---
+import Titulo from "@/components/Titulo.astro";
+import { site } from "@/data/schema";
+import { brl, wa } from "@/lib/utils";
+
+const { precos, contato } = site;
+const meses = precos.comissao.mesesIniciais;
+const waConversa = wa("Oi Pablo, vi a proposta de mentoria e quero conversar.", contato.whatsapp);
+const itens = [
+  ["Pagamento", "Mensal, sempre antes do mês começar. O diagnóstico é pago uma vez, junto com o 1º mês."],
+  [
+    `Compromisso inicial de ${meses} meses`,
+    `É nesse período que fazemos o diagnóstico e montamos a base do plano. Depois, a mentoria segue mês a mês.`,
+  ],
+  [
+    `A partir do ${meses + 1}º mês`,
+    `Você pode encerrar ou mudar para o Plano Dúvidas (${brl(precos.duvidas)}/mês) quando quiser, com aviso de 30 dias.`,
+  ],
+  ["Remarcação", "Com pelo menos 24h de antecedência. Falta sem aviso conta como encontro realizado."],
+];
+---
+
+  <Titulo n="05" titulo="Condições" />
+  <ul class="mt-6 border-t border-line text-[15px]">
+    {
+      itens.map(([t, d]) => (
+        <li class="border-b border-line py-3.5">
+          <b class="block text-ink">{t}</b>
+          {d}
+        </li>
+      ))
+    }
+  </ul>
+
+  <section class="mt-10 bg-navy p-6 text-on-navy">
+    <div class="eyebrow">Próximo passo</div>
+    <h2 class="mt-2.5 text-[length:clamp(28px,7vw,36px)] text-[#f4efe4]">E aí, bora?</h2>
+    <div class="rule"></div>
+    <p class="max-w-[44ch] text-[#e4dccb]">
+      Me fala qual opção faz mais sentido, A ou B. Se quiser ajustar algum ponto, a gente conversa. Topando, já marcamos
+      o diagnóstico.
+    </p>
+    <a class="btn-linha mt-4 text-on-navy" href={waConversa}>Falar no WhatsApp ↗</a>
+  </section>

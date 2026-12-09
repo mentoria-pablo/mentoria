@@ -78,8 +78,6 @@ const favicon = withBase("favicon.svg");
     <slot name="fixo" />
 
     <script>
-      import { animate, inView } from "motion";
-
       const html = document.documentElement;
       const ico = document.getElementById("tema-ico");
       const txt = document.getElementById("tema-txt");
@@ -99,20 +97,6 @@ const favicon = withBase("favicon.svg");
       });
       pinta();
 
-      // Entradas suaves com Motion, sem esconder nada que já está na tela.
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-          if (el.getBoundingClientRect().top < window.innerHeight) return;
-          el.style.opacity = "0";
-          inView(
-            el,
-            () => {
-              animate(el, { opacity: [0, 1], y: [16, 0] }, { duration: 0.5, ease: "easeOut" });
-            },
-            { amount: 0.15 },
-          );
-        });
-      }
     </script>
   </body>
 </html>

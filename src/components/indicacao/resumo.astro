@@ -1,0 +1,58 @@
+---
+import { site, cheio, comIndicacao, comissaoTotal, economiaIndicacao, pct } from "@/data/schema";
+import { brl, withBase } from "@/lib/utils";
+
+const { precos } = site;
+const c = precos.comissao;
+const ex = comIndicacao("A");
+const diag = precos.diagnostico.indicacao;
+const cheioA = cheio("A");
+const diagCheio = precos.diagnostico.cheio;
+const itens = [
+  ["O que é", "Mentoria de estudos individual comigo, guiada por dados, para vestibular e provas difíceis."],
+  ["Seu papel", "Mandar a proposta para quem tem perfil. Não precisa vender, explicar preço nem negociar."],
+  [
+    "Sua carta na manga",
+    `A proposta mostra só o preço cheio. Você tem uma condição especial para oferecer se quiser (economia de ${brl(economiaIndicacao("A"))} ou mais nos ${c.mesesIniciais} primeiros meses). Ofereceu? Ela entra no contrato. Não ofereceu? O aluno paga o cheio e você ganha mais.`,
+  ],
+  [
+    "Registro",
+    `Ela me chama dizendo “vim por indicação de [seu nome]”. Isso registra a indicação no seu nome por ${precos.validadeIndicacaoDias} dias.`,
+  ],
+  [
+    "Você ganha",
+    `${pct(c.inicial)} do que o aluno pagar nos ${c.mesesIniciais} primeiros meses (diagnóstico incluso) e ${pct(c.depois)} a partir do ${c.mesesIniciais + 1}º, enquanto ele continuar. Pix em até ${precos.prazoPixDias} dias.`,
+  ],
+];
+---
+
+
+  <h2 class="mt-9 mb-3 text-[length:clamp(26px,6.5vw,32px)] text-ink">Em 30 segundos</h2>
+  <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+    <dl class="border-t border-line text-[15px]">
+      {
+        itens.map(([t, d]) => (
+          <div class="border-b border-line py-3">
+            <dt class="font-semibold text-ink">{t}</dt>
+            <dd>{d}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="bg-navy p-5 text-on-navy">
+      <div class="text-[13px] font-semibold text-gold">Exemplo: 1 aluno na opção A por 3 meses, com a condição</div>
+      <div class="num mt-2 text-[length:clamp(40px,11vw,52px)] leading-none text-gold">
+        {brl(comissaoTotal(ex, 3, diag))}
+      </div>
+      <p class="mt-2 text-[15px]">
+        Ele paga {brl(ex)}/mês + {brl(diag)} de diagnóstico. Você recebe {brl(ex * c.inicial)}/mês nos 3 primeiros
+        meses, mais {brl(diag * c.inicial)} do diagnóstico. Se ele continuar, segue recebendo {brl(ex * c.depois)}/mês.
+      </p>
+      <p class="mt-2 text-sm text-on-navy-muted">Sem a condição (preço cheio): {brl(comissaoTotal(cheioA, 3, diagCheio))}.</p>
+    </div>
+  </div>
+
+  <div class="mt-6 grid gap-2.5 sm:grid-cols-2">
+    <a class="btn-claro" href={"#mensagem"}>Pegar a mensagem pronta</a>
+    <a class="btn-linha" href={withBase("proposta/")}>Ver a proposta que a pessoa recebe</a>
+  </div>

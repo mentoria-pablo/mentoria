@@ -1,0 +1,29 @@
+---
+import Secoes from "@/layouts/Secoes.astro";
+import BarraProposta from "@/components/BarraProposta.astro";
+import Resumo from "@/components/proposta/resumo.astro";
+import ComoFunciona from "@/components/proposta/como-funciona.astro";
+import Recebe from "@/components/proposta/o-que-voce-recebe.astro";
+import Quem from "@/components/proposta/quem.astro";
+import Condicoes from "@/components/proposta/condicoes.astro";
+---
+
+<Secoes
+  titulo="Proposta de mentoria · Pablo Carvalho"
+  descricao="Mentoria de estudos individual, guiada por dados, até o dia da sua prova: ITA, USP, Insper, medicina ou outro vestibular difícil."
+  grupo="proposta"
+  capa={{
+    eyebrow: "Proposta de mentoria · Vestibular",
+    titulo: "Mentoria de estudos guiada por dados",
+    texto:
+      "Acompanhamento individual até o dia da sua prova. Toda semana, você e sua família veem onde você está, o que melhorou e o que falta.",
+  }}
+>
+  <section id="resumo" data-secao class="secao"><Resumo /></section>
+  <section id="como-funciona" data-secao class="secao"><ComoFunciona /></section>
+  <section id="o-que-voce-recebe" data-secao class="secao"><Recebe /></section>
+  <section id="quem" data-secao class="secao"><Quem /></section>
+  <section id="condicoes" data-secao class="secao"><Condicoes /></section>
+
+  <BarraProposta slot="fixo" />
+</Secoes>

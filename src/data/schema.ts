@@ -2,7 +2,9 @@ import { z } from "zod";
 import raw from "./site.json";
 
 // Valida o site.json no build: preço errado ou campo faltando quebra o build em vez de ir pro ar.
-const plano = z.object({ tres: z.number().positive(), prova: z.number().positive() });
+const preco = z
+  .object({ cheio: z.number().positive(), indicacao: z.number().positive() })
+  .refine((p) => p.indicacao <= p.cheio, "o preço de indicação não pode passar do cheio");
 
 const schema = z.object({
   contato: z.object({
@@ -14,12 +16,12 @@ const schema = z.object({
     curriculo: z.string().url(),
   }),
   precos: z.object({
-    A: plano,
-    B: plano,
+    A: preco,
+    B: preco,
+    diagnostico: preco,
     duvidas: z.number().positive(),
     avulso: z.number().positive(),
     aulas: z.number().positive(),
-    descontoIndicacao: z.number().nonnegative(),
     comissao: z.object({
       inicial: z.number().min(0).max(1),
       depois: z.number().min(0).max(1),
@@ -33,26 +35,35 @@ const schema = z.object({
 export const site = schema.parse(raw);
 export type Precos = typeof site.precos;
 
-export type PlanoId = "A.tres" | "A.prova" | "B.tres" | "B.prova";
+export type PlanoId = "A" | "B";
 
-export const PLANOS: { id: PlanoId; opcao: "A" | "B"; tipo: "tres" | "prova"; nome: string }[] = [
-  { id: "A.tres", opcao: "A", tipo: "tres", nome: "A · pacote de 3 meses" },
-  { id: "A.prova", opcao: "A", tipo: "prova", nome: "A · até a prova" },
-  { id: "B.tres", opcao: "B", tipo: "tres", nome: "B · pacote de 3 meses" },
-  { id: "B.prova", opcao: "B", tipo: "prova", nome: "B · até a prova" },
+export const PLANOS: { id: PlanoId; nome: string; curto: string; inclui: string }[] = [
+  { id: "A", nome: "Mentoria", curto: "A · Mentoria", inclui: "Encontro semanal + painel com seus dados toda semana." },
+  {
+    id: "B",
+    nome: "Mentoria + WhatsApp",
+    curto: "B · Mentoria + WhatsApp",
+    inclui: "Tudo da A + acesso direto a mim no WhatsApp, resposta em até 24h, todos os dias.",
+  },
 ];
 
-export const cheio = (id: PlanoId) => {
-  const [o, t] = id.split(".") as ["A" | "B", "tres" | "prova"];
-  return site.precos[o][t];
-};
-export const comIndicacao = (id: PlanoId) => cheio(id) - site.precos.descontoIndicacao;
+export const cheio = (id: PlanoId) => site.precos[id].cheio;
+export const comIndicacao = (id: PlanoId) => site.precos[id].indicacao;
 
-export function comissaoTotal(valor: number, meses: number) {
+/** Quanto quem vem por indicação economiza nos 3 primeiros meses (mensalidade + diagnóstico). */
+export function economiaIndicacao(id: PlanoId) {
+  const p = site.precos;
+  const meses = p.comissao.mesesIniciais;
+  return (cheio(id) - comIndicacao(id)) * meses + (p.diagnostico.cheio - p.diagnostico.indicacao);
+}
+
+/** Comissão do indicador sobre o que o aluno paga: mensalidades + diagnóstico (no 1º mês). */
+export function comissaoTotal(mensal: number, meses: number, diagnostico = 0) {
   const c = site.precos.comissao;
   return (
-    valor * c.inicial * Math.min(meses, c.mesesIniciais) +
-    valor * c.depois * Math.max(meses - c.mesesIniciais, 0)
+    diagnostico * c.inicial +
+    mensal * c.inicial * Math.min(meses, c.mesesIniciais) +
+    mensal * c.depois * Math.max(meses - c.mesesIniciais, 0)
   );
 }
 

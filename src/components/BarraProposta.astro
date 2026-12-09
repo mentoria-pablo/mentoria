@@ -1,0 +1,10 @@
+---
+import { site } from "@/data/schema";
+import { wa, withBase } from "@/lib/utils";
+const waConversa = wa("Oi Pablo, vi a proposta de mentoria e quero conversar.", site.contato.whatsapp);
+---
+
+<div class="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-gold/60 bg-navy p-3 lg:hidden">
+  <a class="btn-linha flex-1 text-on-navy" href={"#precos"}>Ver preços</a>
+  <a class="btn-linha flex-1 bg-gold text-navy hover:bg-gold-soft" href={waConversa}>WhatsApp</a>
+</div>
