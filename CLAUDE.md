@@ -1,5 +1,8 @@
 # Mentoria: regras do projeto
 
+Siga as regras gerais de https://github.com/pablocarvalho0/padroes (CLAUDE-base.md e decisoes/). Em conflito, este arquivo vence.
+Repo na org `mentoria-pablo` desde 10/12/2026 (antes `pablocarvalho0/pablocarvalho0-mentoria`; o endereço antigo redireciona).
+
 Site estático com duas páginas para mandar por link (no lugar de documentos soltos), cada uma um **scroll só**
 dividido em seções. Seções definidas em `src/lib/abas.ts`, layout em `src/layouts/Secoes.astro`, conteúdo de cada
 seção em `src/components/proposta/` e `src/components/indicacao/`.
@@ -34,5 +37,5 @@ seção em `src/components/proposta/` e `src/components/indicacao/`.
 - Adaptativo: mobile first (390px) em coluna única com barra fixa de ações embaixo; a partir de `lg` vira duas
   colunas, com a coluna da direita fixa (preços na proposta, resumo na indicação) e menu no topo.
 - Tema claro sempre por padrão; escuro só pelo botão do topo (classe `.dark`, salvo em localStorage).
-- Tokens em `src/styles/theme.css`. `base` vem de `BASE_PATH` no deploy (`/pablocarvalho0-mentoria/`); links internos usam `withBase()`.
+- Tokens em `src/styles/theme.css`. `base` vem de `BASE_PATH` no deploy (`/mentoria/`); links internos usam `withBase()`.
 - Deploy: `.github/workflows/deploy.yml` publica na branch `gh-pages` a cada push na `main` (Pages: branch `gh-pages`, pasta root).

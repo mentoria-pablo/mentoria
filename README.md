@@ -2,8 +2,8 @@
 
 Proposta de mentoria e programa de indicação.
 
-- Proposta: https://pablocarvalho0.github.io/pablocarvalho0-mentoria/proposta/
-- Indicação: https://pablocarvalho0.github.io/pablocarvalho0-mentoria/indicacao/
+- Proposta: https://mentoria-pablo.github.io/mentoria/proposta/
+- Indicação: https://mentoria-pablo.github.io/mentoria/indicacao/
 
 ## Rodar local
 
