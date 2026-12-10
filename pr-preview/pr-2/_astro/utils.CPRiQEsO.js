@@ -1,1 +1,0 @@
-function e(e){let t=Math.round(e*100)/100;return`R$`+t.toLocaleString(`pt-BR`,{minimumFractionDigits:t%1?2:0,maximumFractionDigits:2})}function t(e,t){return`https://wa.me/${t??``}?text=${encodeURIComponent(e)}`}export{t as n,e as t};
