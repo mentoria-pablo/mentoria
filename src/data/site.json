@@ -12,7 +12,6 @@
     "A": { "cheio": 1690, "indicacao": 1390 },
     "B": { "cheio": 2290, "indicacao": 1890 },
     "diagnosticoAvulso": 1390,
-    "duvidas": 700,
     "avulso": 350,
     "aulas": 1000,
     "comissao": { "inicial": 0.1, "depois": 0.05, "mesesIniciais": 3 },

@@ -1,9 +1,6 @@
 ---
 import Titulo from "@/components/Titulo.astro";
-import { site } from "@/data/schema";
-import { brl } from "@/lib/utils";
 
-const { precos } = site;
 const semana = [
   ["Segunda", "Painel e resumo da semana atualizados. Você sabe o foco antes de começar."],
   ["Todo dia", "Check-in de 1 minuto no seu grupo: o que fez, o que travou, o que vem amanhã."],
@@ -63,8 +60,7 @@ const semana = [
 
   <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">Quando você ficar independente</h2>
   <p>
-    A mentoria dá certo quando você precisa cada vez menos dela. A partir do 4º mês, se o encontro semanal já não fizer
-    falta, você pode passar para o <b class="text-ink">Plano Dúvidas ({brl(precos.duvidas)}/mês)</b>: WhatsApp com
-    resposta em até 24h e um encontro mensal para revisar o plano. Precisou de uma explicação longa? Encontro avulso por{" "}
-    {brl(precos.avulso)}. Ou encerrar, sem multa, com aviso de 30 dias.
+    A mentoria dá certo quando você precisa cada vez menos dela. Depois dos 3 primeiros meses, a gente olha junto onde
+    você está e decide o próximo passo: manter o ritmo, espaçar os encontros ou encerrar. O novo pacote é combinado
+    nessa hora, pelo que você precisar.
   </p>

@@ -19,7 +19,6 @@ const schema = z.object({
     A: preco,
     B: preco,
     diagnosticoAvulso: z.number().positive(),
-    duvidas: z.number().positive(),
     avulso: z.number().positive(),
     aulas: z.number().positive(),
     comissao: z.object({
