@@ -5,11 +5,8 @@ import { brl } from "@/lib/utils";
 
 const { precos } = site;
 const c = precos.comissao;
-const diag = precos.diagnostico.indicacao;
 const dadosCalc = JSON.stringify({
   planos: PLANOS.map((p) => ({ id: p.id, ind: comIndicacao(p.id), cheio: cheio(p.id) })),
-  diag,
-  diagCheio: precos.diagnostico.cheio,
   comissao: c,
 });
 const regras = [
@@ -33,7 +30,7 @@ const regras = [
   <Titulo
     n="03"
     titulo="Como você ganha"
-    sub={`${pct(c.inicial)} do que o aluno pagar nos ${c.mesesIniciais} primeiros meses (diagnóstico incluso) e ${pct(c.depois)} a partir do ${c.mesesIniciais + 1}º, enquanto ele continuar.`}
+    sub={`${pct(c.inicial)} do que o aluno pagar nos ${c.mesesIniciais} primeiros meses e ${pct(c.depois)} a partir do ${c.mesesIniciais + 1}º, enquanto ele continuar.`}
   />
 
   <div class="cartao mt-6 grid gap-5" id="calc" data-calc={dadosCalc} data-noswipe>
@@ -94,7 +91,7 @@ const regras = [
       </div>
       <div class="bg-navy p-3.5">
         <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="3"></div>
-        <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">nos 3 primeiros meses (com diagnóstico)</div>
+        <div class="mt-1 text-[13px] leading-snug text-on-navy-muted">somando os 3 primeiros meses</div>
       </div>
       <div class="bg-navy p-3.5">
         <div class="num text-[length:clamp(22px,6vw,28px)] leading-tight text-gold" data-o="4"></div>
@@ -103,7 +100,7 @@ const regras = [
     </div>
   </div>
 
-  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">Tabela rápida (1 aluno, com diagnóstico)</h2>
+  <h2 class="mt-8 mb-2 font-sans text-base font-semibold text-ink">Tabela rápida (1 aluno)</h2>
   <div class="overflow-x-auto">
     <table class="w-full border-collapse text-[15px]">
       <thead>
@@ -117,13 +114,13 @@ const regras = [
       <tbody>
         {
           PLANOS.flatMap((p) => [
-            { nome: `${p.curto} · com a condição`, mensal: comIndicacao(p.id), d: diag },
-            { nome: `${p.curto} · preço cheio`, mensal: cheio(p.id), d: precos.diagnostico.cheio },
+            { nome: `${p.curto} · com a condição`, mensal: comIndicacao(p.id) },
+            { nome: `${p.curto} · preço cheio`, mensal: cheio(p.id) },
           ]).map((l) => (
             <tr class="border-b border-line">
               <td class="py-2.5 pr-2">{l.nome}</td>
               {[3, 6, 12].map((m) => (
-                <td class="num px-2 py-2.5 text-right">{brl(comissaoTotal(l.mensal, m, l.d))}</td>
+                <td class="num px-2 py-2.5 text-right">{brl(comissaoTotal(l.mensal, m))}</td>
               ))}
             </tr>
           ))
@@ -149,8 +146,6 @@ const regras = [
 
   type Dados = {
     planos: { id: string; ind: number; cheio: number }[];
-    diag: number;
-    diagCheio: number;
     comissao: { inicial: number; depois: number; mesesIniciais: number };
   };
 
@@ -169,11 +164,10 @@ const regras = [
       const p = (st.cond ? pl?.ind : pl?.cheio) ?? 0;
       const ini = Math.min(st.meses, c.mesesIniciais);
       const dep = Math.max(st.meses - c.mesesIniciais, 0);
-      const diag = (st.cond ? d.diag : d.diagCheio) * c.inicial;
       set("1", brl(p * c.inicial * st.qtd));
       set("2", dep ? brl(p * c.depois * st.qtd) : "—");
-      set("3", brl((p * c.inicial * ini + diag) * st.qtd));
-      set("4", brl((p * c.inicial * ini + p * c.depois * dep + diag) * st.qtd));
+      set("3", brl(p * c.inicial * ini * st.qtd));
+      set("4", brl((p * c.inicial * ini + p * c.depois * dep) * st.qtd));
       set("4k", `no total, em ${st.meses} meses${st.qtd > 1 ? `, com ${st.qtd} alunos` : ""}`);
     };
 

@@ -18,7 +18,7 @@ const schema = z.object({
   precos: z.object({
     A: preco,
     B: preco,
-    diagnostico: preco,
+    diagnosticoAvulso: z.number().positive(),
     duvidas: z.number().positive(),
     avulso: z.number().positive(),
     aulas: z.number().positive(),
@@ -50,18 +50,15 @@ export const PLANOS: { id: PlanoId; nome: string; curto: string; inclui: string 
 export const cheio = (id: PlanoId) => site.precos[id].cheio;
 export const comIndicacao = (id: PlanoId) => site.precos[id].indicacao;
 
-/** Quanto quem vem por indicação economiza nos 3 primeiros meses (mensalidade + diagnóstico). */
+/** Quanto quem vem por indicação economiza nos 3 primeiros meses (o diagnóstico já está incluso na mensalidade). */
 export function economiaIndicacao(id: PlanoId) {
-  const p = site.precos;
-  const meses = p.comissao.mesesIniciais;
-  return (cheio(id) - comIndicacao(id)) * meses + (p.diagnostico.cheio - p.diagnostico.indicacao);
+  return (cheio(id) - comIndicacao(id)) * site.precos.comissao.mesesIniciais;
 }
 
-/** Comissão do indicador sobre o que o aluno paga: mensalidades + diagnóstico (no 1º mês). */
-export function comissaoTotal(mensal: number, meses: number, diagnostico = 0) {
+/** Comissão do indicador sobre o que o aluno paga: mensalidades, com o diagnóstico já incluso. */
+export function comissaoTotal(mensal: number, meses: number) {
   const c = site.precos.comissao;
   return (
-    diagnostico * c.inicial +
     mensal * c.inicial * Math.min(meses, c.mesesIniciais) +
     mensal * c.depois * Math.max(meses - c.mesesIniciais, 0)
   );

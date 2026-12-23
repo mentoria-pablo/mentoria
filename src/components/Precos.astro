@@ -29,6 +29,9 @@ const meses = precos.comissao.mesesIniciais;
   }
 </div>
 <p class="mt-3 text-[15px]">
-  <b class="text-ink">Diagnóstico inicial: {brl(precos.diagnostico.cheio)}</b>, uma vez só, no começo. Compromisso
-  inicial de {meses} meses; depois, mês a mês.
+  <b class="text-ink">Tudo incluso, sem taxa à parte:</b> o diagnóstico inicial, que sozinho custa
+  {" "}{brl(precos.diagnosticoAvulso)}, já está dentro da mensalidade. O plano inicial é de {meses} meses; depois, segue mês a mês.
+</p>
+<p class="mt-2 text-sm text-muted-ink">
+  Fora do plano: encontro avulso de 50 minutos por {brl(precos.avulso)}.
 </p>

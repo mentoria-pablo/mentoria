@@ -23,7 +23,8 @@ seção em `src/components/proposta/` e `src/components/indicacao/`.
 - Modelo de preço (09/12/2026): cada item tem `cheio` (preço real praticado) e `indicacao` (condição especial).
   **A proposta nunca menciona indicação nem a condição**: o lead vê só o preço cheio. A condição é carta na manga do
   indicador: só vale se ele oferecer e avisar; se não oferecer, o aluno paga o cheio e a comissão é maior. A
-  indicação conta mesmo que o Pablo já tenha falado com a pessoa antes. Opções A e B mensais + diagnóstico cobrado uma vez.
+  indicação conta mesmo que o Pablo já tenha falado com a pessoa antes. Opções A e B mensais, com o diagnóstico **incluso** (23/12/2026):
+  o lead vê um valor só. Diagnóstico sozinho e encontro avulso existem, mas caros, para puxar todos para o plano de 3 meses.
   Compromisso inicial de 3 meses, depois mês a mês (não existe mais "até a prova"). Comissão do indicador sobre o
   que o aluno paga de fato, diagnóstico incluso: 10% nos 3 primeiros meses, 5% depois (até a prova ou 12 meses).
 - Não mostrar piso de negociação nem hora efetiva.

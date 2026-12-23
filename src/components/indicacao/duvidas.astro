@@ -1,6 +1,7 @@
 ---
 import Titulo from "@/components/Titulo.astro";
 import { site, pct } from "@/data/schema";
+import { brl } from "@/lib/utils";
 
 const { precos, contato } = site;
 const c = precos.comissao;
@@ -12,7 +13,7 @@ const duvidas = [
   ],
   ["Sou obrigado a oferecer a condição especial?", "Não. Ela é sua para usar como quiser: oferecer para facilitar o fechamento ou não oferecer. A proposta que a pessoa vê mostra só o preço cheio."],
   ["A comissão é sobre o preço cheio ou com a condição?", "Sobre o que o aluno de fato paga. Se você não oferecer a condição, ele paga o cheio e a sua comissão é maior."],
-  ["O diagnóstico conta?", `Conta: você recebe ${pct(c.inicial)} do diagnóstico também, no primeiro mês.`],
+  ["O diagnóstico conta?", `Ele já está incluso na mensalidade, então a sua comissão de ${pct(c.inicial)} já vale sobre ele. Se a pessoa fizer só o diagnóstico (${brl(precos.diagnosticoAvulso)}), você também recebe.`],
   [
     "Ganho se o aluno renovar?",
     `Sim: ${pct(c.depois)} por mês a partir do ${c.mesesIniciais + 1}º mês, enquanto ele continuar, até a prova ou por até 12 meses.`,

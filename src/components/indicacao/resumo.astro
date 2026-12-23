@@ -5,9 +5,7 @@ import { brl, withBase } from "@/lib/utils";
 const { precos } = site;
 const c = precos.comissao;
 const ex = comIndicacao("A");
-const diag = precos.diagnostico.indicacao;
 const cheioA = cheio("A");
-const diagCheio = precos.diagnostico.cheio;
 const itens = [
   ["O que é", "Mentoria de estudos individual comigo, guiada por dados, para vestibular e provas difíceis."],
   ["Seu papel", "Mandar a proposta para quem tem perfil. Não precisa vender, explicar preço nem negociar."],
@@ -21,7 +19,7 @@ const itens = [
   ],
   [
     "Você ganha",
-    `${pct(c.inicial)} do que o aluno pagar nos ${c.mesesIniciais} primeiros meses (diagnóstico incluso) e ${pct(c.depois)} a partir do ${c.mesesIniciais + 1}º, enquanto ele continuar. Pix em até ${precos.prazoPixDias} dias.`,
+    `${pct(c.inicial)} do que o aluno pagar nos ${c.mesesIniciais} primeiros meses e ${pct(c.depois)} a partir do ${c.mesesIniciais + 1}º, enquanto ele continuar. Pix em até ${precos.prazoPixDias} dias.`,
   ],
 ];
 ---
@@ -42,13 +40,13 @@ const itens = [
     <div class="bg-navy p-5 text-on-navy">
       <div class="text-[13px] font-semibold text-gold">Exemplo: 1 aluno na opção A por 3 meses, com a condição</div>
       <div class="num mt-2 text-[length:clamp(40px,11vw,52px)] leading-none text-gold">
-        {brl(comissaoTotal(ex, 3, diag))}
+        {brl(comissaoTotal(ex, 3))}
       </div>
       <p class="mt-2 text-[15px]">
-        Ele paga {brl(ex)}/mês + {brl(diag)} de diagnóstico. Você recebe {brl(ex * c.inicial)}/mês nos 3 primeiros
-        meses, mais {brl(diag * c.inicial)} do diagnóstico. Se ele continuar, segue recebendo {brl(ex * c.depois)}/mês.
+        Ele paga {brl(ex)}/mês, com o diagnóstico incluso. Você recebe {brl(ex * c.inicial)}/mês nos 3 primeiros
+        meses. Se ele continuar, segue recebendo {brl(ex * c.depois)}/mês.
       </p>
-      <p class="mt-2 text-sm text-on-navy-muted">Sem a condição (preço cheio): {brl(comissaoTotal(cheioA, 3, diagCheio))}.</p>
+      <p class="mt-2 text-sm text-on-navy-muted">Sem a condição (preço cheio): {brl(comissaoTotal(cheioA, 3))}.</p>
     </div>
   </div>
 
