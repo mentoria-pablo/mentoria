@@ -3,7 +3,7 @@ import Titulo from "@/components/Titulo.astro";
 import Quem from "@/components/Quem.astro";
 import Cases from "@/components/Cases.astro";
 import ResumoSemana from "@/components/ResumoSemana.astro";
-import { site, PLANOS, cheio, comIndicacao } from "@/data/schema";
+import { site, PLANOS, avisoPreco, cheio, comIndicacao } from "@/data/schema";
 import { brl, withBase } from "@/lib/utils";
 
 const { precos } = site;
@@ -62,7 +62,7 @@ const { precos } = site;
     </table>
   </div>
   <p class="mt-2 text-sm text-muted-ink">
-    O diagnóstico inicial já está incluso (sozinho, custa {brl(precos.diagnosticoAvulso)}). A proposta que a pessoa recebe mostra só o preço cheio. A condição especial é sua: só vale se você oferecer e me
+    O diagnóstico inicial já está incluso (sozinho, custa {brl(precos.diagnosticoAvulso)}). {avisoPreco} A condição especial é sua: só vale se você oferecer e me
     avisar. Os valores são do plano inicial de 3 meses; a partir do 4º, eu combino um novo pacote direto com o aluno, e a condição especial não vale mais. Também dou aulas
     particulares de matemática e de música ({brl(precos.aulas)}/mês); indicação dessas também conta.
   </p>

@@ -3,14 +3,20 @@
 Siga as regras gerais de https://github.com/pablocarvalho0/padroes (CLAUDE-base.md e decisoes/). Em conflito, este arquivo vence.
 Repo na org `mentoria-pablo` desde 10/12/2026 (antes `pablocarvalho0/pablocarvalho0-mentoria`; o endereço antigo redireciona).
 
-Site estático com duas páginas para mandar por link (no lugar de documentos soltos), cada uma um **scroll só**
+Site estático com três páginas para mandar por link (no lugar de documentos soltos), cada uma um **scroll só**
 dividido em seções. Na indicação: seções em `src/lib/abas.ts`, layout em `src/layouts/Secoes.astro`, conteúdo em
 `src/components/indicacao/`.
 
 - `/proposta/` (para o lead): refeita em 24/12/2026 no estilo da página do diagnóstico, com ícones e partes interativas.
-  O HTML, o CSS e o script ficam em `src/paginas/proposta.html`; `src/pages/proposta/index.astro` coloca preço, contato e
+  O HTML, o CSS e o script ficam em `src/paginas/proposta.html`; `src/lib/proposta.ts` coloca preço, contato e
   ícones (Lucide). Ordem: capa com o ciclo da semana, preços, diagnóstico, semana, o que você recebe, quem, resultados,
-  condições. Navegação por bolinhas na lateral, uma por seção. Não usa `Secoes.astro`, `abas.ts` nem Tailwind.
+  condições. Na capa, o ciclo da semana gira sempre; tocar numa etapa deixa ela escolhida e o ponto continua girando
+  (24/12/2026). O diagnóstico é um funil (24/12/2026): a pessoa toca nos ingredientes, aperta o botão, eles se misturam e o
+  plano sai pelo bico; o botão põe sozinho o que faltar. Navegação por bolinhas na lateral, uma por seção. Não usa `Secoes.astro`, `abas.ts` nem Tailwind.
+- `/linkedin/` (link do perfil no LinkedIn, 24/12/2026): a mesma proposta, **sempre sem preço**, com as opções A e B e os
+  botões de WhatsApp (a mensagem diz que a pessoa veio do LinkedIn). Sai do mesmo `src/paginas/proposta.html`: o que muda
+  entre com e sem preço fica em blocos `[[preco]]…[[sem]]…[[fim]]`, montados por `src/lib/proposta.ts`. Mudou texto fora dos
+  blocos, muda nas duas. Capa do link: `public/capa-linkedin.png`.
 - `/indicacao/`: resumo, o que você indica, como você ganha (calculadora), como indicar (mensagem pronta), dúvidas
   (para o indicador/BDR).
 - Capa de toda página com a foto do Pablo (`Capa.astro`): passa confiança.
@@ -22,6 +28,8 @@ dividido em seções. Na indicação: seções em `src/lib/abas.ts`, layout em `
 
 ## Regras de conteúdo
 
+- **Teste (24/12/2026): a `/proposta/` não mostra preço.** O Pablo manda os valores no WhatsApp, junto do link, e eles vão no
+  contrato. Para voltar a mostrar: `mostrarPrecosNaProposta: true` no `site.json` (os textos da indicação acompanham).
 - **Preço só em `src/data/site.json`** (validado por `src/data/schema.ts`). Nunca escrever valor à mão nas páginas.
 - Modelo de preço (09/12/2026): cada item tem `cheio` (preço real praticado) e `indicacao` (condição especial).
   **A proposta nunca menciona indicação nem a condição**: o lead vê só o preço cheio. A condição é carta na manga do

@@ -3,6 +3,7 @@
 Proposta de mentoria e programa de indicação.
 
 - Proposta: https://mentoria-pablo.github.io/mentoria/proposta/
+- LinkedIn (sem preços): https://mentoria-pablo.github.io/mentoria/linkedin/
 - Indicação: https://mentoria-pablo.github.io/mentoria/indicacao/
 
 ## Rodar local

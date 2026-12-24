@@ -1,5 +1,5 @@
 ---
-import { site, cheio, comIndicacao, comissaoTotal, economiaIndicacao, pct } from "@/data/schema";
+import { site, cheio, comIndicacao, avisoPreco, comissaoTotal, economiaIndicacao, pct } from "@/data/schema";
 import { brl, withBase } from "@/lib/utils";
 
 const { precos } = site;
@@ -11,7 +11,7 @@ const itens = [
   ["Seu papel", "Mandar a proposta para quem tem perfil. Não precisa vender, explicar preço nem negociar."],
   [
     "Sua carta na manga",
-    `A proposta mostra só o preço cheio. Você tem uma condição especial para oferecer se quiser (economia de ${brl(economiaIndicacao("A"))} ou mais nos ${c.mesesIniciais} primeiros meses). Ofereceu? Ela entra no contrato. Não ofereceu? O aluno paga o cheio e você ganha mais.`,
+    `${avisoPreco} Você tem uma condição especial para oferecer se quiser (economia de ${brl(economiaIndicacao("A"))} ou mais nos ${c.mesesIniciais} primeiros meses). Ofereceu? Ela entra no contrato. Não ofereceu? O aluno paga o cheio e você ganha mais.`,
   ],
   [
     "Registro",
