@@ -13,9 +13,9 @@ dividido em seções. Na indicação: seções em `src/lib/abas.ts`, layout em `
   condições. Na capa, o ciclo da semana gira sempre; tocar numa etapa leva até ela e o giro continua depois de 5 s
   (24/12/2026). O diagnóstico é um funil (24/12/2026): a pessoa toca nos ingredientes, aperta o botão, eles se misturam e o
   plano sai pelo bico; o botão põe sozinho o que faltar. Navegação por bolinhas na lateral, uma por seção. Não usa `Secoes.astro`, `abas.ts` nem Tailwind.
-- `/linkedin/` (link do perfil no LinkedIn, 24/12/2026): a mesma proposta **sem nenhum preço**, com as opções A e B e os
+- `/linkedin/` (link do perfil no LinkedIn, 24/12/2026): a mesma proposta, **sempre sem preço**, com as opções A e B e os
   botões de WhatsApp (a mensagem diz que a pessoa veio do LinkedIn). Sai do mesmo `src/paginas/proposta.html`: o que muda
-  entre as duas fica em blocos `[[preco]]…[[sem]]…[[fim]]`, montados por `src/lib/proposta.ts`. Mudou texto fora dos
+  entre com e sem preço fica em blocos `[[preco]]…[[sem]]…[[fim]]`, montados por `src/lib/proposta.ts`. Mudou texto fora dos
   blocos, muda nas duas. Capa do link: `public/capa-linkedin.png`.
 - `/indicacao/`: resumo, o que você indica, como você ganha (calculadora), como indicar (mensagem pronta), dúvidas
   (para o indicador/BDR).
@@ -28,6 +28,8 @@ dividido em seções. Na indicação: seções em `src/lib/abas.ts`, layout em `
 
 ## Regras de conteúdo
 
+- **Teste (24/12/2026): a `/proposta/` não mostra preço.** O Pablo manda os valores no WhatsApp, junto do link, e eles vão no
+  contrato. Para voltar a mostrar: `mostrarPrecosNaProposta: true` no `site.json` (os textos da indicação acompanham).
 - **Preço só em `src/data/site.json`** (validado por `src/data/schema.ts`). Nunca escrever valor à mão nas páginas.
 - Modelo de preço (09/12/2026): cada item tem `cheio` (preço real praticado) e `indicacao` (condição especial).
   **A proposta nunca menciona indicação nem a condição**: o lead vê só o preço cheio. A condição é carta na manga do

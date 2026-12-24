@@ -7,6 +7,8 @@ const preco = z
   .refine((p) => p.indicacao <= p.cheio, "o preço de indicação não pode passar do cheio");
 
 const schema = z.object({
+  // Teste de 24/12/2026: a /proposta/ sem preços. true volta a mostrar (a /linkedin/ nunca mostra).
+  mostrarPrecosNaProposta: z.boolean(),
   contato: z.object({
     nome: z.string(),
     whatsapp: z.string().regex(/^\d+$/),
@@ -32,12 +34,22 @@ const schema = z.object({
 });
 
 export const site = schema.parse(raw);
+/** O que a página do indicador diz sobre preço na proposta. */
+export const avisoPreco = site.mostrarPrecosNaProposta
+  ? "A proposta que a pessoa recebe mostra só o preço cheio."
+  : "A proposta que a pessoa recebe não mostra preço: os valores eu passo na conversa.";
+
 export type Precos = typeof site.precos;
 
 export type PlanoId = "A" | "B";
 
 export const PLANOS: { id: PlanoId; nome: string; curto: string; inclui: string }[] = [
-  { id: "A", nome: "Mentoria", curto: "A · Mentoria", inclui: "Encontro semanal + painel com seus dados toda semana." },
+  {
+    id: "A",
+    nome: "Mentoria",
+    curto: "A · Mentoria",
+    inclui: "Encontro semanal + painel com seus dados toda semana.",
+  },
   {
     id: "B",
     nome: "Mentoria + WhatsApp",

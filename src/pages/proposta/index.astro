@@ -1,6 +1,9 @@
 ---
-// Proposta oficial, com preços. O HTML fica em src/paginas/proposta.html.
+// A proposta que vai para o lead. O HTML fica em src/paginas/proposta.html; mostrar ou não preço é no site.json.
 import { montarProposta } from "@/lib/proposta";
+import { withBase } from "@/lib/utils";
+
+const capa = new URL(withBase("capa-linkedin.png"), Astro.site).href;
 ---
 
-<Fragment set:html={montarProposta()} />
+<Fragment set:html={montarProposta({ capa })} />

@@ -6,4 +6,6 @@ import { withBase } from "@/lib/utils";
 const capa = new URL(withBase("capa-linkedin.png"), Astro.site).href;
 ---
 
-<Fragment set:html={montarProposta({ semPrecos: true, capa })} />
+<Fragment
+  set:html={montarProposta({ semPrecos: true, origem: "vi sua mentoria pelo LinkedIn", capa })}
+/>

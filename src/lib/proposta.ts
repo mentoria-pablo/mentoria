@@ -1,7 +1,7 @@
 // Monta a página da proposta (src/paginas/proposta.html) com preço, contato, links e ícones.
 // No HTML: {{chave}} = valor abaixo; {{nome-do-icone}} = ícone do Lucide; {{:nome}} = só o miolo do ícone.
-// Duas versões saem do mesmo HTML: [[preco]]só na oficial[[sem]]só na sem preços[[fim]].
-//  - /proposta/  oficial, com preços (para mandar direto ao lead)
+// Duas versões saem do mesmo HTML: [[preco]]só com preços[[sem]]só sem preços[[fim]].
+//  - /proposta/  a que vai para o lead; mostra preço só se mostrarPrecosNaProposta (site.json) for true
 //  - /linkedin/  sem preços (link do perfil no LinkedIn)
 import { existsSync, readFileSync } from "node:fs";
 import modelo from "@/paginas/proposta.html?raw";
@@ -27,9 +27,12 @@ const icones = JSON.stringify(Object.fromEntries(usados.map((n) => [n, miolo(n)]
   "<\\/",
 );
 
-export function montarProposta({ semPrecos = false, capa = "" } = {}) {
-  // A mensagem do WhatsApp diz de onde a pessoa veio.
-  const origem = semPrecos ? "vi sua mentoria pelo LinkedIn" : "vi a proposta de mentoria";
+export function montarProposta({
+  semPrecos = !site.mostrarPrecosNaProposta,
+  origem = semPrecos ? "vi a página da sua mentoria" : "vi a proposta de mentoria",
+  capa = "",
+} = {}) {
+  // "origem" abre a mensagem do WhatsApp e diz de onde a pessoa veio.
   const conversa = (t: string) => wa(`Oi Pablo, ${origem} e quero ${t}.`, contato.whatsapp);
   const valores: Record<string, string> = {
     A: brl(cheio("A")),
