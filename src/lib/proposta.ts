@@ -31,7 +31,7 @@ export function montarProposta({
   semPrecos = !site.mostrarPrecosNaProposta,
   origem = semPrecos ? "vi a página da sua mentoria" : "vi a proposta de mentoria",
   capa = "",
-} = {}) {
+}: { semPrecos?: boolean; origem?: string; capa?: string } = {}) {
   // "origem" abre a mensagem do WhatsApp e diz de onde a pessoa veio.
   const conversa = (t: string) => wa(`Oi Pablo, ${origem} e quero ${t}.`, contato.whatsapp);
   const valores: Record<string, string> = {
