@@ -10,7 +10,7 @@ dividido em seções. Na indicação: seções em `src/lib/abas.ts`, layout em `
 - `/proposta/` (para o lead): refeita em 24/12/2026 no estilo da página do diagnóstico, com ícones e partes interativas.
   O HTML, o CSS e o script ficam em `src/paginas/proposta.html`; `src/lib/proposta.ts` coloca preço, contato e
   ícones (Lucide). Ordem: capa com o ciclo da semana, preços, diagnóstico, semana, o que você recebe, quem, resultados,
-  condições. Na capa, o ciclo da semana gira sempre; tocar numa etapa leva até ela e o giro continua depois de 5 s
+  condições. Na capa, o ciclo da semana gira sempre; tocar numa etapa deixa ela escolhida e o ponto continua girando
   (24/12/2026). O diagnóstico é um funil (24/12/2026): a pessoa toca nos ingredientes, aperta o botão, eles se misturam e o
   plano sai pelo bico; o botão põe sozinho o que faltar. Navegação por bolinhas na lateral, uma por seção. Não usa `Secoes.astro`, `abas.ts` nem Tailwind.
 - `/linkedin/` (link do perfil no LinkedIn, 24/12/2026): a mesma proposta, **sempre sem preço**, com as opções A e B e os

@@ -53,7 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
   <p class="eu"><b>Pablo Carvalho</b><br>Engenharia da Computação no ITA · Professor no IMPA</p>
   <div class="acoes"><a class="bt" href="{{wa}}">{{message-circle}}Falar no WhatsApp</a><a class="bt v" [[preco]]href="#precos">Ver preços[[sem]]href="#opcoes">Ver opções[[fim]]</a></div></div>
   <div class="ciclo"><div class="roda" id="roda"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="39" stroke-width="1" style="stroke-width:.8"/><circle id="arco" cx="50" cy="50" r="39" pathLength="100" style="stroke-width:1.4"/><circle id="bola" cx="89" cy="50" r="2.2" style="stroke-width:.8"/></svg><img src="{{foto}}" alt="Pablo Carvalho" width="168" height="168"></div>
-  <div class="fala"><b id="r-t"></b><p id="r-d"></p></div><p class="dica">{{pointer}}Toque numa etapa da semana</p></div>
+  <div class="fala"><b id="r-t"></b><p id="r-d"></p></div><p class="dica">{{pointer}}<span id="dica">Toque numa etapa da semana</span></p></div>
 </div></section>
 
 <main class="wrap">
@@ -208,12 +208,14 @@ $("tema").onclick=()=>{const e=H.classList.toggle("dark");try{localStorage.setIt
 // Capa: ciclo da semana
 const R=[["book-open","Você estuda","Seguindo o plano, com um check-in de 1 minuto por dia."],["chart-line","Os dados mostram","O painel diz o que melhorou e o que falta."],["messages-square","A gente conversa","50 minutos por semana, só eu e você."],["compass","O plano se ajusta","E a próxima semana já começa com foco."]];
 $("roda").insertAdjacentHTML("beforeend",R.map((r,k)=>`<button type="button" aria-label="${r[1]}" style="left:${[50,89,50,11][k]}%;top:${[11,50,89,50][k]}%">${I(r[0])}</button>`).join(""));
-// Gira sempre (uma volta em 14 s). O toque leva até a etapa, espera 5 s para a leitura e o giro continua.
-let pos=0,alvo=null,segura=0,antes=0,etapa=-1;
-const roda=()=>{$("arco").style.strokeDashoffset=18-25*pos;$("bola").setAttribute("transform",`rotate(${pos*90} 50 50)`);const k=Math.floor(pos+.04)%4;if(k!==etapa&&alvo===null){etapa=k;marca($("roda"),k);$("r-t").textContent=R[k][1];$("r-d").textContent=R[k][2]}};
-const gira=t=>{const d=Math.min(t-antes,60);antes=t;if(alvo!==null){pos=Math.min(alvo,pos+d/260);if(pos===alvo){alvo=null;segura=t+5000}roda()}else if(t>segura&&scrollY<innerHeight){pos+=d/3500;roda()}requestAnimationFrame(gira)};
+// O ponto gira sempre (uma volta em 14 s) e acende cada etapa. Ao tocar numa etapa, ela fica escolhida e o ponto
+// continua girando, só com um brilho nas outras; tocar nela de novo volta ao automático.
+let pos=0,fixa=-1,antes=0,etapa=-1;const rb=[...$("roda").querySelectorAll("button")];
+const mostra=k=>{marca($("roda"),k);$("r-t").textContent=R[k][1];$("r-d").textContent=R[k][2]};
+const roda=()=>{$("arco").style.strokeDashoffset=18-25*pos;$("bola").setAttribute("transform",`rotate(${pos*90} 50 50)`);const k=Math.floor(pos+.04)%4;if(k===etapa)return;etapa=k;if(fixa<0)mostra(k);else if(k!==fixa)rb[k].animate([{boxShadow:"0 0 0 0 #d9c49b"},{boxShadow:"0 0 0 14px transparent"}],900)};
+const gira=t=>{const d=Math.min(t-antes,60);antes=t;if(scrollY<innerHeight){pos+=d/3500;roda()}requestAnimationFrame(gira)};
 roda();if(!calmo)requestAnimationFrame(gira);
-toque($("roda"),k=>{const n=Math.floor(pos+.04),f=n+(k-n%4+4)%4;if(calmo||f<=pos){pos=Math.max(pos,f);segura=performance.now()+5000;if(calmo)roda()}else alvo=f});
+toque($("roda"),k=>{fixa=k===fixa&&!calmo?-1:k;mostra(fixa<0?etapa:k);$("dica").textContent=fixa<0||calmo?"Toque numa etapa da semana":"Toque nela de novo para seguir o ciclo"});
 
 // Diagnóstico: a máquina
 const E=[["file-check","Provas","Notas, simulados e listas, com o que você errou."],["clock","Rotina","Horários de aula, estudo e descanso, e as horas que rendem de verdade."],["library","Material","Cursinho, apostilas e livros, e até onde você já chegou."],["brain","Cabeça","O que trava, como você lida com prova e o que já tentou."],["target","Objetivo","A prova e o curso que você quer, e quanto tempo falta."]];
