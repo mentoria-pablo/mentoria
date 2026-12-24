@@ -1,29 +1,52 @@
 ---
-import Secoes from "@/layouts/Secoes.astro";
-import BarraProposta from "@/components/BarraProposta.astro";
-import Resumo from "@/components/proposta/resumo.astro";
-import ComoFunciona from "@/components/proposta/como-funciona.astro";
-import Recebe from "@/components/proposta/o-que-voce-recebe.astro";
-import Quem from "@/components/proposta/quem.astro";
-import Condicoes from "@/components/proposta/condicoes.astro";
+// Página única em HTML próprio (src/paginas/proposta.html). Aqui entram os dados: preço, contato, links e ícones.
+// No HTML: {{chave}} = valor abaixo; {{nome-do-icone}} = ícone do Lucide; {{:nome}} = só o miolo do ícone.
+import { existsSync, readFileSync } from "node:fs";
+import modelo from "@/paginas/proposta.html?raw";
+import { site, cheio } from "@/data/schema";
+import { brl, wa, withBase } from "@/lib/utils";
+
+const { contato, precos } = site;
+const conversa = (t: string) =>
+  wa(`Oi Pablo, vi a proposta de mentoria e quero ${t}.`, contato.whatsapp);
+const valores: Record<string, string> = {
+  A: brl(cheio("A")),
+  B: brl(cheio("B")),
+  D: brl(precos.diagnosticoAvulso),
+  V: brl(precos.avulso),
+  wa: conversa("conversar"),
+  waA: conversa("a opção A"),
+  waB: conversa("a opção B"),
+  linkedin: contato.linkedin,
+  curriculo: contato.curriculo,
+  contato: `${contato.whatsappTexto} · ${contato.email}`,
+  foto: withBase("foto.jpg"),
+  favicon: withBase("favicon.svg"),
+};
+
+const arquivo = (n: string) => `node_modules/lucide-static/icons/${n}.svg`;
+// Ícone com nome errado quebra o build em vez de ir vazio para o ar.
+const miolo = (n: string) =>
+  (/<svg[^>]*>([\s\S]*)<\/svg>/.exec(readFileSync(arquivo(n), "utf8"))?.[1] ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+// Ícones usados pelo script: todo texto entre aspas que tem o nome de um ícone.
+const script = modelo.slice(modelo.indexOf("// Capa: ciclo"));
+const nomes = [...script.matchAll(/"([a-z]+(?:-[a-z]+)*)"/g)].map((m) => m[1] ?? "");
+const usados = [...new Set([...nomes, "sun", "moon"])].filter((n) => existsSync(arquivo(n)));
+const icones = JSON.stringify(Object.fromEntries(usados.map((n) => [n, miolo(n)]))).replaceAll(
+  "</",
+  "<\\/",
+);
+
+const html = modelo
+  .replace("{{ICO}}", () => icones)
+  .replace(/\{\{([:\w-]+)\}\}/g, (_, k: string) => {
+    if (k in valores) return valores[k] ?? "";
+    if (k.startsWith(":")) return miolo(k.slice(1));
+    return `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${miolo(k)}</svg>`;
+  });
 ---
 
-<Secoes
-  titulo="Proposta de mentoria · Pablo Carvalho"
-  descricao="Mentoria de estudos individual, guiada por dados, até o dia da sua prova: ITA, USP, Insper, medicina ou outro vestibular difícil."
-  grupo="proposta"
-  capa={{
-    eyebrow: "Proposta de mentoria · Vestibular",
-    titulo: "Mentoria de estudos guiada por dados",
-    texto:
-      "Acompanhamento individual até o dia da sua prova. Toda semana, você e sua família veem onde você está, o que melhorou e o que falta.",
-  }}
->
-  <section id="resumo" data-secao class="secao"><Resumo /></section>
-  <section id="como-funciona" data-secao class="secao"><ComoFunciona /></section>
-  <section id="o-que-voce-recebe" data-secao class="secao"><Recebe /></section>
-  <section id="quem" data-secao class="secao"><Quem /></section>
-  <section id="condicoes" data-secao class="secao"><Condicoes /></section>
-
-  <BarraProposta slot="fixo" />
-</Secoes>
+<Fragment set:html={html} />

@@ -5,13 +5,6 @@
 export type Aba = { id: string; texto: string };
 
 export const ABAS = {
-  proposta: [
-    { id: "resumo", texto: "Resumo e preços" },
-    { id: "como-funciona", texto: "Como funciona" },
-    { id: "o-que-voce-recebe", texto: "O que você recebe" },
-    { id: "quem", texto: "Quem e resultados" },
-    { id: "condicoes", texto: "Condições" },
-  ],
   indicacao: [
     { id: "resumo", texto: "Resumo" },
     { id: "produto", texto: "O que você indica" },
@@ -21,5 +14,5 @@ export const ABAS = {
   ],
 } satisfies Record<string, Aba[]>;
 
-export const TITULO_GRUPO = { proposta: "Proposta de mentoria", indicacao: "Programa de indicação" } as const;
+export const TITULO_GRUPO = { indicacao: "Programa de indicação" } as const;
 export type Grupo = keyof typeof ABAS;

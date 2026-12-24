@@ -4,18 +4,21 @@ Siga as regras gerais de https://github.com/pablocarvalho0/padroes (CLAUDE-base.
 Repo na org `mentoria-pablo` desde 10/12/2026 (antes `pablocarvalho0/pablocarvalho0-mentoria`; o endereço antigo redireciona).
 
 Site estático com duas páginas para mandar por link (no lugar de documentos soltos), cada uma um **scroll só**
-dividido em seções. Seções definidas em `src/lib/abas.ts`, layout em `src/layouts/Secoes.astro`, conteúdo de cada
-seção em `src/components/proposta/` e `src/components/indicacao/`.
+dividido em seções. Na indicação: seções em `src/lib/abas.ts`, layout em `src/layouts/Secoes.astro`, conteúdo em
+`src/components/indicacao/`.
 
-- `/proposta/`: resumo e preços, como funciona, o que você recebe, quem e resultados, condições (para o lead).
+- `/proposta/` (para o lead): refeita em 24/12/2026 no estilo da página do diagnóstico, com ícones e partes interativas.
+  O HTML, o CSS e o script ficam em `src/paginas/proposta.html`; `src/pages/proposta/index.astro` coloca preço, contato e
+  ícones (Lucide). Ordem: capa com o ciclo da semana, preços, diagnóstico, semana, o que você recebe, quem, resultados,
+  condições. Navegação por bolinhas na lateral, uma por seção. Não usa `Secoes.astro`, `abas.ts` nem Tailwind.
 - `/indicacao/`: resumo, o que você indica, como você ganha (calculadora), como indicar (mensagem pronta), dúvidas
   (para o indicador/BDR).
 - Capa de toda página com a foto do Pablo (`Capa.astro`): passa confiança.
-- Navegação acompanha o scroll (09/12/2026, pedido do Pablo: abas como páginas separadas travavam a UX): lateral
+- Na indicação, a navegação acompanha o scroll (09/12/2026, pedido do Pablo: abas como páginas separadas travavam a UX): lateral
   fixa no computador e barra de seções no topo no celular, marcando a seção que está na tela; clicar leva até ela.
   Sem animação de blocos surgindo ao rolar.
 - Posicionamento: mentoria **guiada por dados** — toda semana o aluno e a família veem onde ele está. Os "prints" do
-  produto são exemplos interativos com dados fictícios (`Ferramentas.astro`, `ResumoSemana.astro`).
+  produto são exemplos interativos com dados fictícios (`src/paginas/proposta.html`, `ResumoSemana.astro`).
 
 ## Regras de conteúdo
 
