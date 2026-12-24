@@ -1,0 +1,9 @@
+---
+// Versão sem preços, para o link do LinkedIn. Sai do mesmo HTML da proposta oficial.
+import { montarProposta } from "@/lib/proposta";
+import { withBase } from "@/lib/utils";
+
+const capa = new URL(withBase("capa-linkedin.png"), Astro.site).href;
+---
+
+<Fragment set:html={montarProposta({ semPrecos: true, capa })} />
