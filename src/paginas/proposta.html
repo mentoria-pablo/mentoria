@@ -80,23 +80,36 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px soli
 </section>
 
 <style>
-.maq{background:var(--navy);color:var(--on);border-radius:12px;padding:20px 14px 24px}.ent{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.ent button{display:grid;justify-items:center;gap:6px;padding:10px 0;border:1px solid #33415c;background:var(--navy2);border-radius:8px;font-size:13px;line-height:1.2;min-height:74px;transition:.35s}.ent .i{color:var(--gs);width:26px;height:26px;transition:transform .5s cubic-bezier(.5,0,.8,.6),opacity .5s}
-.ent button.cai .i{transform:translateY(64px) scale(.3);opacity:0}.ent button.foi{border-color:var(--gold)}.ent button[aria-pressed=true]{background:var(--gold);color:#0d1a30}.ent button[aria-pressed=true] .i{color:#0d1a30}
-.funil{width:72%;height:28px;margin:8px auto 0;background:var(--gold);clip-path:polygon(0 0,100% 0,80% 100%,20% 100%)}
-.cx{position:relative;z-index:1;background:#03070f;border:2px solid var(--gold);border-radius:10px;padding:16px;display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center;text-align:center;min-height:112px}.cx>.i{width:44px;height:44px;color:var(--gs);stroke-width:1.2}.gira{animation:g 9s linear infinite}.gira.r{animation-direction:reverse}@keyframes g{to{transform:rotate(360deg)}}
-.cx b{display:block;font:21px/1.2 var(--serif);color:#f4efe4}.cx span{font-size:15px;line-height:1.4;display:block;margin-top:4px}
-.plano{background:#fffdf9;color:#262b36;margin:-4px 14px 0;padding:24px 16px 16px;transition:transform .9s cubic-bezier(.3,1.2,.5,1),opacity .5s}.maq.vazia .plano{transform:translateY(-60px);opacity:0}.plano h3{font-size:23px;margin-bottom:12px}
+.maq{background:var(--navy);color:var(--on);border-radius:12px;padding:20px 14px 24px;overflow:hidden}.ent{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.ent button{display:grid;justify-items:center;gap:6px;padding:10px 0;border:1px solid #45557a;background:var(--navy2);border-radius:8px;font-size:13px;line-height:1.2;min-height:74px;transition:background .3s,border-color .3s,opacity .3s}.ent .i{color:var(--gs);width:26px;height:26px;transition:opacity .2s}
+.ent button[aria-pressed=true]{background:none;border:1px dashed var(--gold);color:var(--gs)}.ent button[aria-pressed=true] .i{opacity:.35}
+.diz{text-align:center;min-height:74px;margin:14px auto 0;max-width:40ch;font-size:15px;line-height:1.45}.diz b{display:block;font:21px/1.25 var(--serif);color:#f4efe4}
+.fun{position:relative;width:100%;max-width:380px;aspect-ratio:400/292;margin:6px auto 0}.fun>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#liq{transition:transform .7s cubic-bezier(.3,.8,.4,1)}#jato{transform:scaleY(0);transform-origin:200px 184px;transition:transform .35s}.maq.sai #jato{transform:none}
+.ing{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--navy2);border:2px solid var(--gold);color:var(--gs);display:grid;place-items:center}.ing .i{width:23px;height:23px}
+#luz{position:absolute;left:50%;top:38%;width:84px;height:84px;margin:-42px;border-radius:50%;background:radial-gradient(#fff3d6,#d9c49b 35%,transparent 70%);opacity:0;transform:scale(.2)}
+#mix{position:absolute;left:50%;top:75%;transform:translate(-50%,-50%);white-space:nowrap;box-shadow:0 0 0 5px var(--navy);z-index:2}#mix:disabled{cursor:default;background:var(--gs)}
+.saida{display:grid;grid-template-rows:0fr;margin:0 14px;transition:grid-template-rows 1.5s cubic-bezier(.3,.7,.3,1)}.saida>div{overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}.saida:not(.on)>div{visibility:hidden}.saida.on{grid-template-rows:1fr}
+.vazio{margin:0 auto;max-width:none;text-align:center;color:#c9c0ad;border:1px dashed #45557a;border-radius:8px;padding:14px;font-size:15px}.saida.on+.vazio{display:none}
+.plano{flex:none;background:#fffdf9;color:#262b36;padding:24px 16px 16px;border-radius:0 0 8px 8px}.plano h3{font-size:23px;margin-bottom:12px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.seg button{min-height:44px;border:1px solid #d8cfbc;background:none;border-radius:6px;font-size:15px;line-height:1.2}.seg button[aria-pressed=true]{background:#0d1a30;color:#f4efe4;border-color:#0d1a30}
 .bl{display:grid;grid-template-columns:88px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:15px}.bl div{height:14px;background:#ebe5d8;border-radius:7px;overflow:hidden}.bl i{display:block;height:100%;background:#b8975a;transition:width .6s}.bl b{text-align:right;font:16px var(--n)}.plano p{font-size:15px;margin:12px 0 0}
-@media(min-width:900px){.maq{padding:36px 80px}.ent{gap:14px}.ent button{font-size:16px;padding:16px 0}.cx{padding:22px 32px}.plano{margin:-4px 48px 0;padding:30px 32px 24px}}
+@media(min-width:900px){.maq{padding:36px 80px}.ent{gap:14px}.ent button{font-size:16px;padding:16px 0}.diz{min-height:56px;max-width:none;font-size:16px}.fun{max-width:460px}.ing{width:54px;height:54px;margin:-27px}.ing .i{width:28px;height:28px}.saida{margin:0 48px}.vazio{margin:0 48px}.plano{padding:30px 32px 24px}}
 </style>
 <section class="sec" id="diagnostico" data-s="Diagnóstico">
   <h2>Começa pelo diagnóstico</h2>
-  <p class="sub">Seus dados entram, passam pela minha análise e viram o seu plano. Toque nos ícones.</p>
-  <div class="maq" id="maq"><div class="ent" id="ent"></div><div class="funil"></div>
-    <div class="cx"><svg class="i gira" viewBox="0 0 24 24">{{:settings}}</svg><div aria-live="polite"><b id="d-t"></b><span id="d-d"></span></div><svg class="i gira r" viewBox="0 0 24 24">{{:settings}}</svg></div>
-    <div class="plano"><h3>O seu plano até a prova</h3><div class="seg" id="seg"></div><div id="cic"></div><p id="cic-f"></p></div></div>
+  <p class="sub">Coloque os ingredientes no funil, aperte o botão e veja o plano sair do outro lado.</p>
+  <div class="maq" id="maq"><div class="ent" id="ent"></div>
+    <div class="diz" aria-live="polite"><b id="d-t"></b><span id="d-d"></span></div>
+    <div class="fun" id="fun">
+      <svg viewBox="0 0 400 292" aria-hidden="true"><defs><clipPath id="dentro"><path d="M20 28L176 182V292H224V182L380 28Z"/></clipPath><linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c49b"/><stop offset="1" stop-color="#b8975a"/></linearGradient></defs>
+        <ellipse cx="200" cy="28" rx="180" ry="20" fill="#03070f"/><path d="M20 28L176 182V292H224V182L380 28Z" fill="#03070f"/>
+        <g clip-path="url(#dentro)"><rect id="liq" x="0" y="0" width="400" height="292" fill="url(#ouro)" opacity=".55"/><rect id="jato" x="176" y="184" width="48" height="108" fill="url(#ouro)"/></g></svg>
+      <div id="luz"></div><div id="ings"></div>
+      <svg viewBox="0 0 400 292" aria-hidden="true" style="pointer-events:none"><path d="M20 28L176 182V292M224 292V182L380 28" fill="none" stroke="#b8975a" stroke-width="4" stroke-linejoin="round"/><ellipse cx="200" cy="28" rx="180" ry="20" fill="none" stroke="#d9c49b" stroke-width="4"/><path d="M168 290H232" stroke="#d9c49b" stroke-width="6" stroke-linecap="round"/></svg>
+      <button class="bt" id="mix" type="button"></button></div>
+    <div class="saida" id="saida"><div><div class="plano" id="plano"><h3>O seu plano até a prova</h3><div class="seg" id="seg"></div><div id="cic"></div><p id="cic-f"></p></div></div></div>
+    <p class="vazio">O seu plano sai aqui</p></div>
   <p class="nota">Plano de exemplo, com números fictícios. Meta em aulas por quinzena.</p>
 </section>
 
@@ -199,13 +212,23 @@ toque($("roda"),k=>{clearInterval(anda);roda(volta+(k-volta%4+4)%4)});
 
 // Diagnóstico: a máquina
 const E=[["file-check","Provas","Notas, simulados e listas, com o que você errou."],["clock","Rotina","Horários de aula, estudo e descanso, e as horas que rendem de verdade."],["library","Material","Cursinho, apostilas e livros, e até onde você já chegou."],["brain","Cabeça","O que trava, como você lida com prova e o que já tentou."],["target","Objetivo","A prova e o curso que você quer, e quanto tempo falta."]];
-$("ent").innerHTML=E.map(e=>`<button type="button">${I(e[0])}${e[1]}</button>`).join("");
-const bs=[...$("ent").children],ent=k=>{marca($("ent"),k);$("d-t").textContent=E[k][1];$("d-d").textContent=E[k][2]};
-const pronto=()=>{marca($("ent"),-1);$("d-t").textContent="Minha análise";$("d-d").textContent="Cruzo os seus dados com o que mais cai na prova e com o que já vi funcionar."};pronto();
-let fila=[];toque($("ent"),k=>{fila.forEach(clearTimeout);$("maq").classList.remove("vazia");bs.forEach(b=>{b.classList.remove("cai");b.classList.add("foi")});ent(k)});
-if(!calmo&&"IntersectionObserver"in window){$("maq").classList.add("vazia");const ob=new IntersectionObserver(x=>{if(!x[0].isIntersecting)return;ob.disconnect();
- bs.forEach((b,k)=>{fila.push(setTimeout(()=>{$("d-t").textContent=E[k][1];$("d-d").textContent=E[k][2];b.classList.add("cai","foi")},300+k*650),setTimeout(()=>b.classList.remove("cai"),900+k*650))});
- fila.push(setTimeout(()=>{pronto();$("maq").classList.remove("vazia")},3700))},{rootMargin:"0px 0px -35% 0px"});ob.observe($("maq"))}
+$("ent").innerHTML=E.map(e=>`<button type="button" aria-pressed="false">${I(e[0])}${e[1]}</button>`).join("");
+const bs=[...$("ent").children],V=[[168,124],[232,124],[200,74],[134,76],[266,76]],nv=[292,112,104,76,64,54],postos=new Map(),espera=t=>new Promise(k=>setTimeout(k,calmo?0:t));let fase=0;
+const diz=(t,d)=>{$("d-t").textContent=t;$("d-d").textContent=d},nivel=y=>$("liq").style.transform=`translateY(${y}px)`;
+const estado=()=>{const n=postos.size;nivel(nv[n]);$("mix").innerHTML=fase===2?I("rotate-ccw")+"Fazer de novo":fase===1?I("loader")+"Misturando":n===5?I("sparkles")+"Gerar o plano":n?`${I("sparkles")}Pôr o resto e gerar`:I("sparkles")+"Pôr tudo e gerar"};
+const poe=k=>{if(postos.has(k))return;const g=D.createElement("div");g.className="ing";g.innerHTML=I(E[k][0]);const v=V.find(v=>![...postos.values()].some(o=>o.v===v));g.v=v;g.style.left=v[0]/4+"%";g.style.top=v[1]/2.92+"%";$("ings").append(g);postos.set(k,g);bs[k].setAttribute("aria-pressed",true);
+ if(!calmo){const o=bs[k].querySelector(".i").getBoundingClientRect(),q=g.getBoundingClientRect(),x=o.x+o.width/2-q.x-q.width/2,y=o.y+o.height/2-q.y-q.height/2;g.animate([{transform:`translate(${x}px,${y}px)`,easing:"cubic-bezier(.3,0,.6,1)"},{transform:`translate(${x*.35}px,${y*.55}px) scale(1.15)`,offset:.5,easing:"cubic-bezier(.5,0,.9,.6)"},{transform:"translateY(8px)",offset:.86},{transform:"none"}],650)}estado()};
+const tira=k=>{postos.get(k).remove();postos.delete(k);bs[k].setAttribute("aria-pressed",false);estado()};
+const zera=()=>{fase=0;[...postos.keys()].forEach(tira);$("saida").classList.remove("on");diz("O que entra","Toque em cada ingrediente para jogar no funil.");estado()};
+const mistura=async()=>{fase=1;$("mix").disabled=true;for(const k of E.keys())if(!postos.has(k)){diz(E[k][1],E[k][2]);poe(k);await espera(330)}await espera(420);estado();
+ diz("Minha análise","Cruzo os seus dados com o que mais cai na prova e com o que já vi funcionar.");
+ if(!calmo){const c=$("fun").getBoundingClientRect(),u=c.width/400;postos.forEach(g=>{const dx=(g.v[0]-200)*u,dy=(g.v[1]-92)*u;g.animate([...Array(13).keys()].map(j=>{const w=j*Math.PI/4,f=j?.72*(1-Math.max(0,j-4)/8):1,X=(dx*Math.cos(w)-dy*Math.sin(w))*f,Y=(dx*Math.sin(w)*.6+dy*Math.cos(w))*f;return{transform:`translate(${X-dx}px,${Y-dy}px) scale(${j<5?1:.3+f})`,opacity:j===12?0:1}}),{duration:1900,easing:"ease-in",fill:"forwards"})});
+  $("luz").animate([{opacity:0,transform:"scale(.2)"},{opacity:.9,transform:"scale(1.2)",offset:.7},{opacity:0,transform:"translateY(70px) scale(.4)"}],{duration:1500,delay:1000,easing:"ease-in-out"})}
+ await espera(2100);postos.forEach(g=>g.style.visibility="hidden");$("maq").classList.add("sai");nivel(292);await espera(350);$("saida").classList.add("on");await espera(1500);
+ $("maq").classList.remove("sai");fase=2;$("mix").disabled=false;$("mix").innerHTML=I("rotate-ccw")+"Fazer de novo";diz("Pronto: saiu o plano","Toque em Base, Treino e Reta final para ver o que muda.");
+ const z=$("plano").getBoundingClientRect(),folga=innerWidth<900?96:24;if(z.bottom>innerHeight-folga)scrollBy({top:Math.min(z.bottom-innerHeight+folga,z.top-72),behavior:calmo?"auto":"smooth"})};
+toque($("ent"),k=>{if(fase===1)return;if(fase===2)zera();if(postos.has(k)){tira(k);return}diz(E[k][1],E[k][2]);poe(k)});
+$("mix").onclick=()=>{if(fase===2)zera();else if(!fase)mistura()};zera();
 const Z=[["Base","1 a 13",[16,16,8],"Química mais leve no início para recuperar a base de Física."],["Treino","14 a 26",[14,18,10],"Listas toda semana e um simulado por quinzena."],["Reta final","27 a 34",[8,8,6],"Menos aula nova, simulado toda semana e revisão dos erros."]];
 $("seg").innerHTML=Z.map(z=>`<button type="button">${z[0]}</button>`).join("");$("cic").innerHTML=["Matemática","Física","Química"].map(m=>`<div class="bl"><span>${m}</span><div><i></i></div><b></b></div>`).join("");
 const cic=k=>{marca($("seg"),k);[...$("cic").children].forEach((l,j)=>{l.querySelector("i").style.width=Z[k][2][j]*5+"%";l.querySelector("b").textContent=Z[k][2][j]+" aulas"});$("cic-f").innerHTML=`<b>Semanas ${Z[k][1]}.</b> ${Z[k][3]}`};toque($("seg"),cic);cic(0);
